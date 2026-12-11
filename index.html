@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApsnyGPT — Твой ИИ-гид и персональный помощник по Абхазии | Скачать APK</title>
+    <meta name="description" content="Интеллектуальный ассистент для жителей и гостей Страны Души. Абхазский язык в Live-режиме, Апсуара, туризм, кухня, дорога и Псоу. Скачать официальный APK для Android.">
+    
+    <!-- Шрифт Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        apsny: {
+                            dark: '#051410',
+                            forest: '#081F19',
+                            card: '#0D2922',
+                            emerald: '#10B981',
+                            teal: '#2DD4BF',
+                            gold: '#EAB308',
+                            amber: '#F59E0B',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 18s linear infinite',
+                        'spin-reverse': 'spin 24s linear infinite reverse',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Фирменный глубокий хвойно-изумрудный фон и световые блики */
+        body {
+            background-color: #051410;
+            background-image: 
+                radial-gradient(circle at 18% 12%, rgba(45, 212, 191, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 82% 28%, rgba(234, 179, 8, 0.09) 0%, transparent 45%),
+                radial-gradient(circle at 50% 78%, rgba(16, 185, 129, 0.11) 0%, transparent 52%),
+                linear-gradient(180deg, #051410 0%, #071D17 48%, #04100D 100%);
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        /* Стеклянные карточки (Glassmorphism) */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(16, 46, 38, 0.68) 0%, rgba(8, 28, 23, 0.82) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(45, 212, 191, 0.16);
+            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(45, 212, 191, 0.42);
+            box-shadow: 0 18px 40px -10px rgba(16, 185, 129, 0.22), inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+            transform: translateY(-4px);
+        }
+
+        /* Градиентный текст логотипа */
+        .brand-gradient-text {
+            background: linear-gradient(90deg, #34D399 0%, #6EE7B7 45%, #FBBF24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Главная золотисто-изумрудная кнопка */
+        .btn-primary-glow {
+            background: linear-gradient(135deg, #2DD4BF 0%, #10B981 48%, #EAB308 100%);
+            background-size: 160% 160%;
+            box-shadow: 0 10px 28px -6px rgba(16, 185, 129, 0.48), 0 4px 14px -2px rgba(234, 179, 8, 0.28);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-glow:hover {
+            background-position: right center;
+            box-shadow: 0 14px 36px -4px rgba(45, 212, 191, 0.6), 0 6px 20px -2px rgba(245, 158, 11, 0.42);
+            transform: translateY(-2px);
+        }
+
+        /* Энергетическая сфера ApsnyGPT Live */
+        .live-orb-wrapper {
+            position: relative;
+            width: 156px;
+            height: 156px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .live-orb-core {
+            width: 112px;
+            height: 112px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 32% 30%, rgba(167, 243, 208, 0.85), rgba(16, 185, 129, 0.55) 45%, rgba(234, 179, 8, 0.35) 75%, rgba(6, 26, 21, 0.9) 100%);
+            box-shadow: 
+                0 0 35px rgba(45, 212, 191, 0.55),
+                0 0 65px rgba(234, 179, 8, 0.25),
+                inset 0 0 22px rgba(255, 255, 255, 0.45);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .live-orb-ring-1 {
+            position: absolute;
+            inset: 8px;
+            border-radius: 9999px;
+            border: 1.5px solid rgba(45, 212, 191, 0.45);
+            border-top-color: rgba(251, 191, 36, 0.8);
+            border-bottom-color: transparent;
+        }
+
+        .live-orb-ring-2 {
+            position: absolute;
+            inset: 18px;
+            border-radius: 9999px;
+            border: 1.5px dashed rgba(251, 191, 36, 0.5);
+            border-left-color: rgba(45, 212, 191, 0.85);
+        }
+
+        /* Анимация звуковых волн при активном демо */
+        .sound-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #10B981, #FBBF24);
+            transition: height 0.2s ease;
+        }
+
+        .speaking .sound-bar {
+            animation: wavePulse 0.9s ease-in-out infinite alternate;
+        }
+
+        .speaking .live-orb-core {
+            transform: scale(1.08);
+            box-shadow: 
+                0 0 48px rgba(45, 212, 191, 0.85),
+                0 0 85px rgba(234, 179, 8, 0.48),
+                inset 0 0 28px rgba(255, 255, 255, 0.65);
+        }
+
+        @keyframes wavePulse {
+            0% { height: 6px; opacity: 0.55; }
+            100% { height: 28px; opacity: 1; }
+        }
+
+        /* Декоративный силуэт гор Абхазии на фоне */
+        .mountain-silhouette {
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-400/30 selection:text-teal-100">
+
+    <!-- Декоративные горы Абхазии на фоне Hero -->
+    <div class="pointer-events-none fixed inset-x-0 top-0 z-0 h-[560px] overflow-hidden opacity-25 mountain-silhouette">
+        <svg viewBox="0 0 1440 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full object-cover">
+            <path d="M0 320L180 180L340 270L540 110L740 250L960 95L1180 240L1320 155L1440 230V420H0V320Z" fill="url(#mountainGrad1)"/>
+            <path d="M0 360L240 240L450 325L680 185L910 310L1140 190L1440 315V420H0V360Z" fill="url(#mountainGrad2)"/>
+            <defs>
+                <linearGradient id="mountainGrad1" x1="720" y1="95" x2="720" y2="420" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#2DD4BF" stop-opacity="0.35"/>
+                    <stop offset="1" stop-color="#051410" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="mountainGrad2" x1="720" y1="185" x2="720" y2="420" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#EAB308" stop-opacity="0.22"/>
+                    <stop offset="1" stop-color="#051410" stop-opacity="0"/>
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <!-- Всплывающее уведомление (Toast) вместо alert() -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm transform transition-all duration-300 translate-y-4 opacity-0">
+        <div class="glass-card rounded-2xl p-4 border-teal-400/50 shadow-2xl flex items-start gap-3">
+            <div class="mt-0.5 flex-shrink-0 w-8 h-8 rounded-xl bg-teal-400/20 border border-teal-400/40 flex items-center justify-center text-teal-300">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                </svg>
+            </div>
+            <div class="flex-1 text-sm">
+                <p id="toastTitle" class="font-semibold text-white">Загрузка ApsnyGPT.apk</p>
+                <p id="toastMessage" class="text-slate-300 text-xs mt-1 leading-relaxed">Файл скачивается с GitHub Releases. После загрузки откройте его для установки.</p>
+            </div>
+            <button onclick="hideToast()" class="text-slate-400 hover:text-white p-1 rounded-lg">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- 1. ШАПКА (HEADER) -->
+    <header class="sticky top-0 z-40 border-b border-teal-400/10 bg-[#051410]/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3.5 flex items-center justify-between gap-4">
+            <!-- Логотип -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-teal-400/20 to-amber-400/20 border border-teal-400/30 flex items-center justify-center shadow-inner group-hover:border-teal-300/60 transition">
+                    <!-- Четырёхконечная искра как на баннере -->
+                    <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M14 3C14.6 9.2 16.8 11.4 23 12C16.8 12.6 14.6 14.8 14 21C13.4 14.8 11.2 12.6 5 12C11.2 11.4 13.4 9.2 14 3Z" fill="url(#sparkMain)"/>
+                        <path d="M24.5 18C24.8 20.6 25.7 21.5 28.3 21.8C25.7 22.1 24.8 23 24.5 25.6C24.2 23 23.3 22.1 20.7 21.8C23.3 21.5 24.2 20.6 24.5 18Z" fill="#FBBF24"/>
+                        <path d="M23.5 5C23.7 6.6 24.2 7.1 25.8 7.3C24.2 7.5 23.7 8 23.5 9.6C23.3 8 22.8 7.5 21.2 7.3C22.8 7.1 23.3 6.6 23.5 5Z" fill="#6EE7B7"/>
+                        <defs>
+                            <linearGradient id="sparkMain" x1="5" y1="3" x2="23" y2="21" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#34D399"/>
+                                <stop offset="0.6" stop-color="#2DD4BF"/>
+                                <stop offset="1" stop-color="#FBBF24"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="text-xl sm:text-2xl font-extrabold tracking-tight brand-gradient-text">ApsnyGPT</span>
+            </a>
+
+            <!-- Навигация по якорям -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#features" class="hover:text-teal-300 transition-colors">Возможности</a>
+                <a href="#live-mode" class="hover:text-teal-300 transition-colors">Live-режим</a>
+                <a href="#install" class="hover:text-teal-300 transition-colors">Как установить</a>
+            </nav>
+
+            <!-- Компактная кнопка скачивания в шапке -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://github.com/USERNAME/apsnygpt/releases/latest/download/apsnygpt.apk" 
+                   data-apk-link
+                   onclick="handleApkDownload(event)"
+                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-950 bg-gradient-to-r from-teal-300 via-emerald-400 to-amber-300 hover:brightness-110 transition shadow-lg shadow-emerald-950/50">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    <span>Скачать APK</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. ПЕРВЫЙ ЭКРАН (HERO SECTION) -->
+    <main class="relative z-10">
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Левая колонка: Текст и кнопки скачивания -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Бейдж -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-950/80 border border-teal-400/30 text-teal-200 text-xs sm:text-sm font-medium mb-6 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>Для Android • Официальный релиз</span>
+                    </div>
+
+                    <!-- Главный заголовок -->
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold tracking-tight text-white leading-[1.14] mb-5">
+                        <span class="brand-gradient-text">ApsnyGPT</span> — Твой ИИ-гид и персональный помощник по Абхазии
+                    </h1>
+
+                    <!-- Подзаголовок -->
+                    <p class="text-base sm:text-lg text-slate-300/90 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Интеллектуальный ассистент для жителей и гостей Страны Души. Говори на родном языке, узнавай традиции и путешествуй с комфортом 24/7.
+                    </p>
+
+                    <!-- Кнопки действий -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 sm:gap-4">
+                        <a href="https://github.com/USERNAME/apsnygpt/releases/latest/download/apsnygpt.apk"
+                           data-apk-link
+                           onclick="handleApkDownload(event)"
+                           class="btn-primary-glow inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl text-slate-950 font-bold text-base shadow-xl">
+                            <!-- Иконка Android -->
+                            <svg class="w-6 h-6 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.523 15.3414C16.968 15.3414 16.518 14.8914 16.518 14.3364C16.518 13.7814 16.968 13.3314 17.523 13.3314C18.078 13.3314 18.528 13.7814 18.528 14.3364C18.528 14.8914 18.078 15.3414 17.523 15.3414ZM6.477 15.3414C5.922 15.3414 5.472 14.8914 5.472 14.3364C5.472 13.7814 5.922 13.3314 6.477 13.3314C7.032 13.3314 7.482 13.7814 7.482 14.3364C7.482 14.8914 7.032 15.3414 6.477 15.3414ZM17.882 9.2934L19.892 5.8124C20.004 5.6184 19.937 5.3704 19.743 5.2584C19.549 5.1464 19.301 5.2134 19.189 5.4074L17.154 8.9314C15.637 8.2394 13.882 7.8524 12 7.8524C10.118 7.8524 8.363 8.2394 6.846 8.9314L4.811 5.4074C4.699 5.2134 4.451 5.1464 4.257 5.2584C4.063 5.3704 3.996 5.6184 4.108 5.8124L6.118 9.2934C2.681 11.1614 0.369 14.6634 0 18.7814H24C23.631 14.6634 21.319 11.1614 17.882 9.2934Z"/>
+                            </svg>
+                            <div class="text-left">
+                                <div class="leading-tight">Скачать APK для Android</div>
+                                <div id="heroApkMeta" class="text-[11px] font-semibold text-slate-900/80">Версия v1.0 • Android 8.0+ • GitHub Releases</div>
+                            </div>
+                        </a>
+
+                        <a href="#install"
+                           class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl glass-card text-white font-semibold text-base hover:bg-teal-900/40">
+                            <svg class="w-5 h-5 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span>Как установить APK</span>
+                        </a>
+                    </div>
+
+                    <!-- Мини-индикаторы доверия -->
+                    <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                            Прямая загрузка с GitHub
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+                            Без рекламы и посредников
+                        </span>
+                        <span class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Live-голос 24/7
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Интерактивный мокап устройства с интерфейсом ApsnyGPT -->
+                <div class="lg:col-span-5">
+                    <div id="deviceMockup" class="relative mx-auto max-w-[440px] animate-float">
+                        <!-- Свечение позади планшета -->
+                        <div class="absolute -inset-3 rounded-[34px] bg-gradient-to-tr from-teal-500/25 via-emerald-400/10 to-amber-400/25 blur-2xl pointer-events-none"></div>
+
+                        <!-- Рамка устройства -->
+                        <div class="relative rounded-[30px] p-2.5 sm:p-3 bg-gradient-to-b from-slate-700/70 via-slate-900 to-black border border-teal-400/30 shadow-2xl">
+                            <!-- Внутренний экран приложения -->
+                            <div class="rounded-[22px] bg-gradient-to-b from-[#071D17] via-[#09241D] to-[#051410] border border-white/10 p-4 sm:p-5 flex flex-col justify-between min-h-[410px] sm:min-h-[440px] relative overflow-hidden">
+                                
+                                <!-- Верхняя панель внутри приложения -->
+                                <div class="flex items-center justify-between text-xs text-slate-300">
+                                    <div class="w-8 h-8 rounded-full bg-white/10 border border-white/15 flex items-center justify-center">
+                                        <svg class="w-4 h-4 text-teal-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="flex items-center justify-center gap-1 font-bold text-white text-sm">
+                                            <span class="text-teal-300">✦</span> ApsnyGPT
+                                        </div>
+                                        <div class="text-[10px] text-amber-300/80 tracking-wider uppercase">Интеллектуальный гид</div>
+                                    </div>
+                                    <button onclick="toggleLiveDemo()" title="Запустить демо голоса" class="w-8 h-8 rounded-full bg-teal-400/15 border border-teal-400/30 flex items-center justify-center text-teal-200 hover:bg-teal-400/25 transition">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                                    </button>
+                                </div>
+
+                                <!-- Центр экрана: Приветствие и Сфера ApsnyGPT Live -->
+                                <div class="my-auto py-4 flex flex-col items-center text-center">
+                                    <h2 class="text-xl sm:text-2xl font-bold text-white leading-snug mb-4">
+                                        Привет!<br>Чем помочь сегодня?
+                                    </h2>
+
+                                    <!-- Сфера + звуковые волны слева и справа -->
+                                    <div class="flex items-center justify-center gap-2.5 sm:gap-3 my-1">
+                                        <!-- Левая волна -->
+                                        <div class="flex items-center gap-1 h-8">
+                                            <span class="sound-bar h-2" style="animation-delay: 0.1s"></span>
+                                            <span class="sound-bar h-4" style="animation-delay: 0.3s"></span>
+                                            <span class="sound-bar h-6" style="animation-delay: 0.2s"></span>
+                                            <span class="sound-bar h-3" style="animation-delay: 0.4s"></span>
+                                        </div>
+
+                                        <!-- Интерактивная сфера -->
+                                        <button type="button" onclick="toggleLiveDemo()" aria-label="Включить демо ApsnyGPT Live" class="live-orb-wrapper cursor-pointer group focus:outline-none">
+                                            <div class="live-orb-ring-1 animate-spin-slow"></div>
+                                            <div class="live-orb-ring-2 animate-spin-reverse"></div>
+                                            <div class="live-orb-core flex items-center justify-center">
+                                                <div class="w-16 h-16 rounded-full bg-white/10 backdrop-blur-sm border border-white/30 flex items-center justify-center">
+                                                    <svg class="w-7 h-7 text-white drop-shadow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </button>
+
+                                        <!-- Правая волна -->
+                                        <div class="flex items-center gap-1 h-8">
+                                            <span class="sound-bar h-3" style="animation-delay: 0.25s"></span>
+                                            <span class="sound-bar h-6" style="animation-delay: 0.15s"></span>
+                                            <span class="sound-bar h-4" style="animation-delay: 0.35s"></span>
+                                            <span class="sound-bar h-2" style="animation-delay: 0.05s"></span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mt-3">
+                                        <div class="text-sm font-semibold text-white">ApsnyGPT Live</div>
+                                        <div id="liveStatusText" class="text-xs text-teal-200/80 mt-0.5">Нажмите на сферу, чтобы проверить голос</div>
+                                    </div>
+
+                                    <!-- Всплывающая реплика ассистента при клике на демо -->
+                                    <div id="demoReplyBubble" class="hidden mt-3 px-3.5 py-2 rounded-xl bg-teal-950/90 border border-teal-400/30 text-xs text-teal-100 max-w-[320px] shadow-lg">
+                                        «Бзиара убааит! Я помогу выучить абхазский язык, подскажу маршрут в горы или расскажу о традициях Апсуара.»
+                                    </div>
+                                </div>
+
+                                <!-- Нижняя строка ввода как на баннере -->
+                                <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded-full bg-black/45 border border-white/15">
+                                    <span class="text-xs text-slate-400 truncate pl-1">Спросите ApsnyGPT...</span>
+                                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                                        <button type="button" onclick="toggleLiveDemo()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-[10px] font-bold tracking-wide uppercase transition">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                                            LIVE
+                                        </button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. СЕКЦИЯ «ВОЗМОЖНОСТИ APSNYGPT» (6 КАРТОЧЕК ПО БАННЕРУ) -->
+        <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-teal-300">Умный помощник Страны Души</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                    Всё об Абхазии — в одном приложении
+                </h2>
+                <p class="text-slate-300/85 text-sm sm:text-base mt-3">
+                    От живых уроков абхазского языка и традиций Апсуара до актуальной информации о границе Псоу, горных серпантинах и национальной кухне.
+                </p>
+            </div>
+
+            <!-- Сетка 6 карточек (2x3 на десктопе, 2 колонки на планшете, 1 на телефоне) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+                
+                <!-- Карточка 1 -->
+                <article class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-teal-500/10 border border-teal-400/30 flex items-center justify-center text-teal-300 flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-amber-300 leading-snug">
+                                АБХАЗСКИЙ ЯЗЫК • ОБУЧЕНИЕ В LIVE-РЕЖИМЕ
+                            </h3>
+                        </div>
+                        <p class="text-slate-200/90 text-sm sm:text-base leading-relaxed">
+                            Уроки абхазского языка в Live-режиме: по школьной программе для детей и индивидуально для взрослых.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-teal-300/80">
+                        <span>Произношение и диалоги</span>
+                        <span>Аҧсуа бызшәа</span>
+                    </div>
+                </article>
+
+                <!-- Карточка 2 -->
+                <article class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/25 to-emerald-500/10 border border-amber-400/30 flex items-center justify-center text-amber-300 flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-amber-300 leading-snug">
+                                ГИД И КУЛЬТУРА • АПСУАРА
+                            </h3>
+                        </div>
+                        <p class="text-slate-200/90 text-sm sm:text-base leading-relaxed">
+                            Культура, традиции, этикет (Апсуара), тосты и легенды Абхазии.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-amber-200/80">
+                        <span>Обычаи и история</span>
+                        <span>Аҧсуара</span>
+                    </div>
+                </article>
+
+                <!-- Карточка 3 -->
+                <article class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-400/25 to-cyan-500/10 border border-teal-400/30 flex items-center justify-center text-teal-300 flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-amber-300 leading-snug">
+                                УМНЫЙ ГЛАЗ И ТУРИЗМ
+                            </h3>
+                        </div>
+                        <p class="text-slate-200/90 text-sm sm:text-base leading-relaxed">
+                            Умный глаз: рынок, природа, тайны фамилий и мест, куда поехать.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-teal-300/80">
+                        <span>Распознавание по фото</span>
+                        <span>Маршруты и локации</span>
+                    </div>
+                </article>
+
+                <!-- Карточка 4 -->
+                <article class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-500/25 to-amber-500/10 border border-rose-400/35 flex items-center justify-center text-rose-300 flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-amber-300 leading-snug">
+                                ЭКСТРЕННО И ДОРОГА
+                            </h3>
+                        </div>
+                        <p class="text-slate-200/90 text-sm sm:text-base leading-relaxed">
+                            Граница Псоу, пробки, ПДД, серпантины, контакты МЧС и помощь в горах.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-rose-200/80">
+                        <span>Безопасность в пути</span>
+                        <span>Псоу • Горы • МЧС</span>
+                    </div>
+                </article>
+
+                <!-- Карточка 5 -->
+                <article class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400/25 to-orange-500/10 border border-amber-400/30 flex items-center justify-center text-amber-300 flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v2m4-1v2M8 4v2m-4 7h16a2 2 0 012 2v1a5 5 0 01-5 5H7a5 5 0 01-5-5v-1a2 2 0 012-2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-amber-300 leading-snug">
+                                АБХАЗСКАЯ КУХНЯ
+                            </h3>
+                        </div>
+                        <p class="text-slate-200/90 text-sm sm:text-base leading-relaxed">
+                            Абыста, ачашв, акуд — аутентичные рецепты и традиции застолья.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-amber-200/80">
+                        <span>Пошаговые рецепты</span>
+                        <span>Гостеприимство</span>
+                    </div>
+                </article>
+
+                <!-- Карточка 6 -->
+                <article class="glass-card rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-teal-400/15 border border-emerald-400/30 flex items-center justify-center text-emerald-300 flex-shrink-0">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xs sm:text-sm font-extrabold tracking-wide uppercase text-amber-300 leading-snug">
+                                LIVE-ЗВОНОК & СОЗДАНИЕ БОТОВ
+                            </h3>
+                        </div>
+                        <p class="text-slate-200/90 text-sm sm:text-base leading-relaxed">
+                            Живой разговор голосом и создание личных ИИ-помощников.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-emerald-300/80">
+                        <span>Голосовой диалог</span>
+                        <span>Свои сценарии</span>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 4. СЕКЦИЯ «ДОСТУПЕН В LIVE-РЕЖИМЕ 24/7» -->
+        <section id="live-mode" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+            <div class="relative rounded-[32px] p-6 sm:p-10 lg:p-12 glass-card border-teal-400/35 overflow-hidden">
+                <!-- Подсветка фона -->
+                <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-teal-400/15 blur-3xl pointer-events-none"></div>
+                <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-amber-400/15 blur-3xl pointer-events-none"></div>
+
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold mb-4">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Живой голосовой ассистент
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                            Доступен в Live-режиме 24/7
+                        </h2>
+                        <p class="text-base sm:text-lg text-teal-100/90 mt-3">
+                            Говори на родном языке — ApsnyGPT понимает и обучает. Выберите пример запроса, чтобы увидеть, как отвечает ассистент:
+                        </p>
+
+                        <!-- Интерактивные кнопки примеров -->
+                        <div class="mt-6 flex flex-col gap-2.5">
+                            <button type="button" onclick="selectPrompt(0)" id="promptBtn0"
+                                class="prompt-btn text-left px-4 py-3 rounded-2xl border border-teal-400/50 bg-teal-900/50 text-white text-sm font-medium transition flex items-center justify-between gap-3">
+                                <span>«Как красиво сказать тост на абхазском?»</span>
+                                <span class="text-xs text-amber-300 flex-shrink-0">Апсуара →</span>
+                            </button>
+                            <button type="button" onclick="selectPrompt(1)" id="promptBtn1"
+                                class="prompt-btn text-left px-4 py-3 rounded-2xl border border-white/10 bg-black/25 hover:border-teal-400/30 text-slate-200 text-sm font-medium transition flex items-center justify-between gap-3">
+                                <span>«Какая обстановка на границе Псоу?»</span>
+                                <span class="text-xs text-teal-300 flex-shrink-0">Дорога →</span>
+                            </button>
+                            <button type="button" onclick="selectPrompt(2)" id="promptBtn2"
+                                class="prompt-btn text-left px-4 py-3 rounded-2xl border border-white/10 bg-black/25 hover:border-teal-400/30 text-slate-200 text-sm font-medium transition flex items-center justify-between gap-3">
+                                <span>«Рецепт настоящей абысты»</span>
+                                <span class="text-xs text-amber-300 flex-shrink-0">Кухня →</span>
+                            </button>
+                        </div>
+
+                        <div class="mt-7">
+                            <a href="https://github.com/USERNAME/apsnygpt/releases/latest/download/apsnygpt.apk"
+                               data-apk-link
+                               onclick="handleApkDownload(event)"
+                               class="btn-primary-glow inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl text-slate-950 font-bold text-sm sm:text-base">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                </svg>
+                                <span>Скачать APK и попробовать</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Карточка-ответ ApsnyGPT Live -->
+                    <div class="lg:col-span-6">
+                        <div class="rounded-3xl bg-[#04120E]/90 border border-teal-400/25 p-5 sm:p-7 shadow-2xl">
+                            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-emerald-400 to-amber-300 flex items-center justify-center text-slate-950 font-bold text-sm">
+                                        ✦
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-bold text-white">Ответ ApsnyGPT Live</div>
+                                        <div id="previewCategory" class="text-xs text-teal-300">Категория: Гид и культура • Апсуара</div>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[11px] font-semibold">Live 24/7</span>
+                            </div>
+
+                            <div class="mt-4 space-y-3">
+                                <div class="rounded-2xl bg-white/5 p-3.5 text-xs sm:text-sm text-slate-300">
+                                    <span class="text-slate-400 block text-[11px] mb-1">Ваш голосовой запрос:</span>
+                                    <span id="previewQuestion" class="font-medium text-white">«Как красиво сказать тост на абхазском?»</span>
+                                </div>
+
+                                <div class="rounded-2xl bg-gradient-to-br from-teal-950/90 to-emerald-950/70 border border-teal-400/25 p-4 text-sm text-slate-100 leading-relaxed">
+                                    <div id="previewAnswer">
+                                        <p class="font-semibold text-amber-300 mb-1.5">«Ҳаибабара бзиахааит!» (Хайбабара бзиахааит!)</p>
+                                        <p class="text-slate-200 text-xs sm:text-sm">Перевод: «Пусть наша встреча будет доброй и благословенной!» В абхазской традиции Апсуара первый тост всегда произносят за Всевышнего (Анцәа) и мир в доме. Хочешь, потренируем произношение вслух?</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. СЕКЦИЯ «КАК УСТАНОВИТЬ APK НА ANDROID» -->
+        <section id="install" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-amber-300">Простая установка за 1 минуту</span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-2">
+                    Как установить APK на Android
+                </h2>
+                <p class="text-slate-300/85 text-sm sm:text-base mt-3">
+                    Приложение распространяется напрямую через официальный GitHub Releases — без магазинов и лишних регистраций.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Шаг 1 -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 relative">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-500 text-slate-950 font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-emerald-950/60">
+                        1
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Скачайте файл APK</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Нажмите кнопку <span class="text-teal-300 font-medium">«Скачать APK»</span> — загрузка начнётся напрямую с официального репозитория GitHub Releases.
+                    </p>
+                </div>
+
+                <!-- Шаг 2 -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 relative">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-amber-400 text-slate-950 font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-emerald-950/60">
+                        2
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Откройте apsnуgpt.apk</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Откройте скачанный файл <code class="px-1.5 py-0.5 rounded bg-black/40 text-amber-300 text-xs">apsnygpt.apk</code> в верхней шторке уведомлений браузера или в папке «Загрузки» (Downloads).
+                    </p>
+                </div>
+
+                <!-- Шаг 3 -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 relative">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 font-extrabold text-lg flex items-center justify-center mb-5 shadow-lg shadow-emerald-950/60">
+                        3
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Разрешите установку</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Если Android запросит разрешение, нажмите <span class="text-white font-medium">«Настройки»</span> → включите <span class="text-teal-300 font-medium">«Разрешить установку из этого источника»</span> и подтвердите установку.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Плашка безопасности -->
+            <div class="mt-8 rounded-2xl bg-emerald-950/60 border border-emerald-400/30 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-center sm:text-left">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-400/20 border border-emerald-400/40 flex items-center justify-center text-emerald-300 flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-white">Файл проверен • Прямая загрузка без посредников и рекламы</div>
+                        <div class="text-xs text-slate-300">Источник распространения: GitHub Releases (HTTPS-шифрование)</div>
+                    </div>
+                </div>
+                <a href="https://github.com/USERNAME/apsnygpt/releases/latest/download/apsnygpt.apk"
+                   data-apk-link
+                   onclick="handleApkDownload(event)"
+                   class="w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-teal-400/20 hover:bg-teal-400/30 border border-teal-400/40 text-teal-200 font-semibold text-sm transition">
+                    Скачать APK сейчас
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. ПОДВАЛ (FOOTER) И ПАНЕЛЬ НАСТРОЙКИ GITHUB RELEASES -->
+    <footer class="border-t border-teal-400/15 bg-[#030D0A]/90 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Лого и копирайт -->
+                <div class="flex flex-col items-center md:items-start gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="text-teal-300 text-lg">✦</span>
+                        <span class="text-xl font-extrabold brand-gradient-text">ApsnyGPT</span>
+                    </div>
+                    <p class="text-xs text-slate-400 text-center md:text-left">
+                        Интеллектуальный ассистент и гид по Абхазии • <span id="footerReleaseInfo">Релиз v1.0 (GitHub Releases)</span>
+                    </p>
+                </div>
+
+                <!-- Ссылки на Telegram / Поддержку и GitHub -->
+                <div class="flex flex-wrap items-center justify-center gap-4 text-sm">
+                    <a id="telegramChannelLink" href="https://t.me/apsnygpt" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+                        <svg class="w-4 h-4 text-sky-400" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                        </svg>
+                        <span>Telegram-канал</span>
+                    </a>
+
+                    <a id="telegramSupportLink" href="https://t.me/apsnygpt_support" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+                        <svg class="w-4 h-4 text-teal-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                        <span>Поддержка</span>
+                    </a>
+
+                    <a id="githubReleasesPageLink" href="https://github.com/USERNAME/apsnygpt/releases" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition">
+                        <svg class="w-4 h-4 text-amber-300" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span>GitHub Releases</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Кнопка открытия панели администратора для быстрой настройки ссылки -->
+            <div class="mt-8 pt-6 border-t border-white/5 flex flex-col items-center">
+                <button type="button" onclick="toggleAdminPanel()"
+                        class="inline-flex items-center gap-2 text-xs text-slate-500 hover:text-teal-300 transition py-1.5 px-3 rounded-lg hover:bg-white/5">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>Настроить ссылку GitHub Releases</span>
+                </button>
+
+                <!-- Сворачиваемая панель настройки для владельца сайта -->
+                <div id="adminPanel" class="hidden w-full max-w-3xl mt-4 rounded-2xl glass-card p-5 sm:p-6 border-amber-400/30 text-left">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+                            <span>⚙️ Быстрая настройка GitHub Releases и контактов</span>
+                        </h3>
+                        <button type="button" onclick="toggleAdminPanel()" class="text-slate-400 hover:text-white text-xs">Свернуть</button>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-4 leading-relaxed">
+                        Укажите ваш ник на GitHub (или прямую ссылку на релиз APK), версию и ссылки на Telegram. Все кнопки на странице обновятся автоматически, а ниже вы сможете скопировать готовый HTML-код для публикации.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+                        <div class="sm:col-span-2">
+                            <label class="block text-slate-300 font-medium mb-1">Прямая ссылка на APK (GitHub Releases)</label>
+                            <input id="inputApkUrl" type="url" value="https://github.com/USERNAME/apsnygpt/releases/latest/download/apsnygpt.apk"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-teal-400/30 text-white focus:outline-none focus:border-teal-300">
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-300 font-medium mb-1">Версия и размер (например: v1.0 • 42 МБ)</label>
+                            <input id="inputVersionMeta" type="text" value="Версия v1.0 • Android 8.0+ • GitHub Releases"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-teal-300">
+                        </div>
+
+                        <div>
+                            <label class="block text-slate-300 font-medium mb-1">Ссылка на Telegram-канал</label>
+                            <input id="inputTgChannel" type="url" value="https://t.me/apsnygpt"
+                                   class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-teal-300">
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex flex-wrap items-center gap-3">
+                        <button type="button" onclick="applyReleaseSettings()"
+                                class="px-4 py-2.5 rounded-xl bg-teal-400 text-slate-950 font-bold text-xs hover:bg-teal-300 transition">
+                            Применить и проверить на странице
+                        </button>
+                        <button type="button" onclick="copyUpdatedHtml()"
+                                class="px-4 py-2.5 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-200 font-semibold text-xs hover:bg-amber-400/30 transition">
+                            Скопировать обновлённый HTML-код
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Скрипты интерактивности -->
+    <script>
+        // Данные для интерактивных примеров в секции Live 24/7
+        const liveExamples = [
+            {
+                category: 'Категория: Гид и культура • Апсуара',
+                question: '«Как красиво сказать тост на абхазском?»',
+                title: '«Ҳаибабара бзиахааит!» (Хайбабара бзиахааит!)',
+                body: 'Перевод: «Пусть наша встреча будет доброй и благословенной!» В абхазской традиции Апсуара первый тост всегда произносят за Всевышнего (Анцәа) и мир в доме. Хочешь, потренируем произношение вслух?'
+            },
+            {
+                category: 'Категория: Экстренно и дорога • Граница Псоу',
+                question: '«Какая обстановка на границе Псоу?»',
+                title: 'Рекомендации по прохождению КПП Псоу и дороге:',
+                body: 'Наименьший поток машин обычно с 23:00 до 06:30 утра. Подготовьте заранее оригиналы паспортов (для детей — свидетельство о рождении), СТС на автомобиль и проверьте отсутствие ограничений. На серпантинах к озеру Рица соблюдайте дистанцию и скоростной режим.'
+            },
+            {
+                category: 'Категория: Абхазская кухня • Традиционные блюда',
+                question: '«Рецепт настоящей абысты»',
+                title: 'Классическая абхазская абыста (мамалыга):',
+                body: 'На 1 литр кипящей воды возьмите около 350–400 г кукурузной крупы (мелкого и среднего помола). Всыпайте тонкой струйкой, непрерывно помешивая деревянной лопаткой (амҳаҿы) 25–30 минут до густоты. Подавайте горячей с ломтиками копчёного сулугуни, фасолью (акуд) и аджикой!'
+            }
+        ];
+
+        // Переключение примеров запросов
+        function selectPrompt(index) {
+            const item = liveExamples[index];
+            if (!item) return;
+
+            document.getElementById('previewCategory').textContent = item.category;
+            document.getElementById('previewQuestion').textContent = item.question;
+            document.getElementById('previewAnswer').innerHTML = `
+                <p class="font-semibold text-amber-300 mb-1.5">${item.title}</p>
+                <p class="text-slate-200 text-xs sm:text-sm">${item.body}</p>
+            `;
+
+            // Обновляем активную стилистику кнопок
+            document.querySelectorAll('.prompt-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.classList.remove('border-white/10', 'bg-black/25', 'text-slate-200');
+                    btn.classList.add('border-teal-400/50', 'bg-teal-900/50', 'text-white');
+                } else {
+                    btn.classList.remove('border-teal-400/50', 'bg-teal-900/50', 'text-white');
+                    btn.classList.add('border-white/10', 'bg-black/25', 'text-slate-200');
+                }
+            });
+        }
+
+        // Интерактивная анимация сферы ApsnyGPT Live в Hero
+        let isSpeaking = false;
+        function toggleLiveDemo() {
+            const mockup = document.getElementById('deviceMockup');
+            const statusText = document.getElementById('liveStatusText');
+            const replyBubble = document.getElementById('demoReplyBubble');
+
+            isSpeaking = !isSpeaking;
+
+            if (isSpeaking) {
+                mockup.classList.add('speaking');
+                statusText.textContent = 'Слушаю ваш голос... Говорите';
+                statusText.classList.add('text-amber-300');
+                replyBubble.classList.remove('hidden');
+            } else {
+                mockup.classList.remove('speaking');
+                statusText.textContent = 'Нажмите на сферу, чтобы проверить голос';
+                statusText.classList.remove('text-amber-300');
+                replyBubble.classList.add('hidden');
+            }
+        }
+
+        // Уведомление при клике на скачивание APK
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastTitle').textContent = title;
+            document.getElementById('toastMessage').textContent = message;
+
+            toast.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(hideToast, 6000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toastNotification');
+            toast.classList.add('translate-y-4', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 300);
+        }
+
+        function handleApkDownload(event) {
+            const link = event.currentTarget.getAttribute('href');
+            if (link && link.includes('USERNAME/apsnygpt')) {
+                event.preventDefault();
+                showToast(
+                    'Укажите вашу ссылку GitHub Releases',
+                    'Сейчас установлена демо-ссылка. Откройте «Настроить ссылку GitHub Releases» внизу страницы и вставьте адрес вашего репозитория.'
+                );
+                const adminPanel = document.getElementById('adminPanel');
+                if (adminPanel.classList.contains('hidden')) {
+                    adminPanel.classList.remove('hidden');
+                }
+                adminPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } else {
+                showToast(
+                    'Загрузка ApsnyGPT.apk началась',
+                    'Файл скачивается напрямую с GitHub Releases. После завершения откройте его в шторке уведомлений Android.'
+                );
+            }
+        }
+
+        // Панель настройки ссылки GitHub Releases для владельца
+        function toggleAdminPanel() {
+            const panel = document.getElementById('adminPanel');
+            panel.classList.toggle('hidden');
+        }
+
+        function applyReleaseSettings() {
+            const apkUrl = document.getElementById('inputApkUrl').value.trim();
+            const versionMeta = document.getElementById('inputVersionMeta').value.trim();
+            const tgChannel = document.getElementById('inputTgChannel').value.trim();
+
+            if (apkUrl) {
+                document.querySelectorAll('[data-apk-link]').forEach(el => {
+                    el.setAttribute('href', apkUrl);
+                });
+
+                // Обновляем ссылку на страницу всех релизов GitHub
+                const releasesPage = apkUrl.replace(/\/releases\/latest\/download\/.*$/, '/releases');
+                document.getElementById('githubReleasesPageLink').setAttribute('href', releasesPage);
+            }
+
+            if (versionMeta) {
+                document.getElementById('heroApkMeta').textContent = versionMeta;
+                document.getElementById('footerReleaseInfo').textContent = versionMeta;
+            }
+
+            if (tgChannel) {
+                document.getElementById('telegramChannelLink').setAttribute('href', tgChannel);
+            }
+
+            showToast('Настройки применены!', 'Все кнопки «Скачать APK» на странице теперь ведут на вашу ссылку.');
+        }
+
+        function copyUpdatedHtml() {
+            applyReleaseSettings();
+            // Скрываем панель перед копированием исходного кода
+            document.getElementById('adminPanel').classList.add('hidden');
+            hideToast();
+
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = fullHtml;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            try {
+                document.execCommand('copy');
+                document.getElementById('adminPanel').classList.remove('hidden');
+                showToast('HTML-код скопирован!', 'Сохраните его в файл index.html и загрузите на GitHub Pages или Cloudflare Pages.');
+            } catch (err) {
+                document.getElementById('adminPanel').classList.remove('hidden');
+                showToast('Не удалось скопировать автоматически', 'Нажмите Ctrl+U или сохраните страницу через меню браузера.');
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+    </script>
+</body>
+</html>
