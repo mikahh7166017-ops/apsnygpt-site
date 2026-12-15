@@ -1,147 +1,1404 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ApsnyGPT — Твой ИИ-гид и персональный помощник по Абхазии</title>
-  <style>
-    :root {
-      --bg-dark: #0A1310;
-      --bg-card: #0F1F19;
-      --bg-surface: #12261F;
-      --accent-mint: #29E0A9;
-      --accent-gold: #EAB308;
-      --text-main: #F3FAF7;
-      --text-muted: #98B5A8;
-      --border: rgba(41, 224, 169, 0.18);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #132A21 0%, var(--bg-dark) 60%);
-      color: var(--text-main);
-      line-height: 1.5;
-      padding: 24px 16px 64px;
-    }
-    .wrap { max-width: 920px; margin: 0 auto; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; padding-bottom: 24px; border-bottom: 1px solid var(--border);
-    }
-    .brand { font-size: 22px; font-weight: 800; color: var(--accent-mint); }
-    nav { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; }
-    nav a { color: var(--text-muted); text-decoration: none; }
-    nav a:hover { color: var(--text-main); }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 12px 20px; border-radius: 12px; font-weight: 700; text-decoration: none;
-      cursor: pointer; border: none; font-size: 14px;
-    }
-    .btn-primary { background: var(--accent-mint); color: #06140F; }
-    .btn-secondary { background: var(--bg-surface); color: var(--text-main); border: 1px solid var(--border); }
-    .hero { text-align: center; padding: 40px 0 32px; }
-    .badge {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      background: rgba(41, 224, 169, 0.12); color: var(--accent-mint);
-      border: 1px solid var(--border); font-size: 13px; margin-bottom: 16px;
-    }
-    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin-bottom: 14px; }
-    .hero p { color: var(--text-muted); max-width: 640px; margin: 0 auto 24px; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .section { margin-top: 44px; }
-    .section h2 { font-size: 24px; margin-bottom: 16px; text-align: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 20px;
-    }
-    .step-num {
-      width: 30px; height: 30px; border-radius: 8px; background: var(--accent-gold);
-      color: #111; font-weight: 800; display: grid; place-items: center; margin-bottom: 12px;
-    }
-    .card h3 { font-size: 17px; margin-bottom: 8px; }
-    .card p { color: var(--text-muted); font-size: 14px; }
-    code { color: var(--accent-mint); }
-    footer {
-      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
-    }
-    .social-links { display: flex; flex-wrap: wrap; gap: 10px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApsnyGPT — Твой ИИ-гид и персональный помощник по Абхазии</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Конфигурация фирменных цветов и шрифтов ApsnyGPT
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                    },
+                    colors: {
+                        apsny: {
+                            bg: '#0A1310',
+                            surface: '#0F1F19',
+                            card: '#12261F',
+                            border: '#1E3F33',
+                            mint: '#29E0A9',
+                            mintDark: '#169C75',
+                            gold: '#EAB308',
+                            amber: '#F59E0B',
+                            sos: '#EF4444'
+                        }
+                    },
+                    keyframes: {
+                        pulseRing: {
+                            '0%': { transform: 'scale(0.94)', opacity: '0.75' },
+                            '70%': { transform: 'scale(1.22)', opacity: '0' },
+                            '100%': { transform: 'scale(1.22)', opacity: '0' }
+                        },
+                        waveBeat: {
+                            '0%, 100%': { height: '8px' },
+                            '50%': { height: '28px' }
+                        }
+                    },
+                    animation: {
+                        pulseRing: 'pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite',
+                        waveBeat: 'waveBeat 1.1s ease-in-out infinite'
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            background-color: #0A1310;
+            color: #ECFDF5;
+            overflow-x: hidden;
+        }
+
+        /* Тонкое изумрудное свечение и карточки */
+        .emerald-glow {
+            background: radial-gradient(circle at 50% 0%, rgba(41, 224, 169, 0.16), rgba(10, 19, 16, 0) 68%);
+        }
+
+        .apsny-card {
+            background: linear-gradient(165deg, rgba(18, 38, 31, 0.92) 0%, rgba(12, 25, 20, 0.96) 100%);
+            border: 1px solid rgba(41, 224, 169, 0.16);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .apsny-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(41, 224, 169, 0.42);
+            box-shadow: 0 14px 32px -12px rgba(41, 224, 169, 0.2);
+        }
+
+        .btn-mint-grad {
+            background: linear-gradient(135deg, #34E8B2 0%, #1CC893 55%, #129E73 100%);
+            box-shadow: 0 8px 26px -6px rgba(41, 224, 169, 0.45);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-mint-grad:hover {
+            filter: brightness(1.06);
+            transform: translateY(-1px);
+            box-shadow: 0 12px 30px -6px rgba(41, 224, 169, 0.6);
+        }
+
+        .title-gradient {
+            background: linear-gradient(90deg, #43F2BD 0%, #A7F3D0 42%, #FACC15 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Полосы звукового эквалайзера */
+        .eq-bar {
+            width: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #29E0A9, #FACC15);
+            animation: waveBeat 1.1s ease-in-out infinite;
+        }
+
+        /* Кастомный скроллбар внутри шторки */
+        .sheet-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sheet-scroll::-webkit-scrollbar-track {
+            background: rgba(10, 19, 16, 0.5);
+        }
+        .sheet-scroll::-webkit-scrollbar-thumb {
+            background: rgba(41, 224, 169, 0.3);
+            border-radius: 9999px;
+        }
+
+        /* Кастомный ползунок range */
+        input[type="range"].apsny-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            background: #1B3A2F;
+            outline: none;
+        }
+        input[type="range"].apsny-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #29E0A9;
+            border: 2px solid #0A1310;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(41, 224, 169, 0.6);
+        }
+    </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="brand">✦ ApsnyGPT</div>
-      <nav>
-        <a href="#install">Как установить</a>
-        <a class="btn btn-primary" data-apk-link href="#">Скачать APK</a>
-      </nav>
+<body class="min-h-screen flex flex-col selection:bg-apsny-mint/30 selection:text-apsny-mint">
+
+    <!-- Переиспользуемый SVG логотип ApsnyGPT: 4-лучевая звезда в бирюзово-изумрудной сфере -->
+    <template id="apsny-logo-template">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center relative shrink-0"
+             style="background: radial-gradient(circle at 30% 25%, rgba(41,224,169,0.35), rgba(14,42,33,0.95) 70%); border: 1px solid rgba(41,224,169,0.45); box-shadow: 0 0 18px rgba(41,224,169,0.22);">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2.5C12.8 8.2 15.8 11.2 21.5 12C15.8 12.8 12.8 15.8 12 21.5C11.2 15.8 8.2 12.8 2.5 12C8.2 11.2 11.2 8.2 12 2.5Z"
+                      fill="url(#apsnyStarGrad)"/>
+                <defs>
+                    <linearGradient id="apsnyStarGrad" x1="2.5" y1="2.5" x2="21.5" y2="21.5" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#5CF6C6"/>
+                        <stop offset="55%" stop-color="#29E0A9"/>
+                        <stop offset="100%" stop-color="#FACC15"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+    </template>
+
+    <!-- 1. ВЕРХНЯЯ ШАПКА -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-apsny-bg/85 border-b border-apsny-border/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="logo-slot"></span>
+                <span class="font-display font-extrabold text-xl tracking-tight text-white group-hover:text-apsny-mint transition-colors">
+                    Apsny<span class="text-apsny-gold">GPT</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-emerald-100/80">
+                <a href="#features" class="hover:text-apsny-mint transition-colors">Возможности</a>
+                <a href="#live-mode" class="hover:text-apsny-mint transition-colors">Live-режим</a>
+                <a href="#install" class="hover:text-apsny-mint transition-colors">Как установить</a>
+            </nav>
+
+            <button onclick="triggerApkDownload('Верхняя панель')"
+                    class="btn-mint-grad px-4 py-2 sm:px-5 sm:py-2.5 rounded-xl text-apsny-bg font-display font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>Скачать APK</span>
+            </button>
+        </div>
     </header>
 
-    <section class="hero">
-      <div class="badge">Для Android • <span data-version-label>Версия 2.0</span> • GitHub Releases</div>
-      <h1>ApsnyGPT — ИИ-гид и помощник по Абхазии</h1>
-      <p>Голосовой режим 24/7, абхазский язык, традиции Апсуара, маршруты, граница Псоу и быстрые сценарии прямо на Android.</p>
-      <div class="actions">
-        <a class="btn btn-primary" data-apk-link href="#">Скачать <span data-apk-name>ApsnyGPT-v2.0.apk</span></a>
-        <a class="btn btn-secondary" href="#install">Как установить APK</a>
-      </div>
-    </section>
+    <main class="flex-1 emerald-glow">
 
-    <section id="install" class="section">
-      <h2>Как установить APK на Android</h2>
-      <div class="grid-3">
-        <div class="card">
-          <div class="step-num">1</div>
-          <h3>Скачайте файл APK</h3>
-          <p>Нажмите «Скачать <code data-apk-name>ApsnyGPT-v2.0.apk</code>» — загрузка начнётся напрямую с GitHub Releases.</p>
-        </div>
-        <div class="card">
-          <div class="step-num">2</div>
-          <h3>Откройте загруженный файл</h3>
-          <p>Откройте <code data-apk-name>ApsnyGPT-v2.0.apk</code> из уведомлений браузера или папки «Загрузки» (Downloads).</p>
-        </div>
-        <div class="card">
-          <div class="step-num">3</div>
-          <h3>Разрешите установку</h3>
-          <p>Если Android попросит разрешение, включите «Разрешить установку из этого источника» и подтвердите установку.</p>
-        </div>
-      </div>
-    </section>
+        <!-- 2. ГЛАВНЫЙ ЭКРАН (HERO) + 3. ИНТЕРАКТИВНЫЙ МАКЕТ СМАРТФОНА -->
+        <section class="pt-10 pb-20 sm:pt-14 lg:pt-20 lg:pb-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
-    <footer>
-      <div>
-        <strong>ApsnyGPT</strong>
-        <div style="color: var(--text-muted); font-size: 13px;"><span data-version-label>Версия 2.0</span> • Android 8.0+</div>
-      </div>
-      <div class="social-links">
-        <a class="btn btn-secondary" id="tg-link" href="https://t.me/ApsnyGPT" target="_blank" rel="noopener">Telegram-канал</a>
-        <a class="btn btn-secondary" id="support-link" href="mailto:mika.hh@mail.ru?subject=%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0%20ApsnyGPT">Поддержка</a>
-        <a class="btn btn-secondary" id="ig-link" href="https://www.instagram.com/apsnygpt_?avpt=eWJ4YmlqbGh4NGFs" target="_blank" rel="noopener">Instagram</a>
-        <a class="btn btn-secondary" id="releases-link" href="https://github.com/mikahh7166017-ops/apsnygpt-releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
-      </div>
+                    <!-- Левая колонка: Текст, CTA, преимущества -->
+                    <div class="lg:col-span-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-apsny-card border border-apsny-mint/30 text-apsny-mint text-xs font-semibold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-apsny-mint animate-pulse"></span>
+                            <span>Для Android • Версия v2.0 • Официальный релиз</span>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] tracking-tight leading-[1.12] text-white mb-5">
+                            <span class="title-gradient">ApsnyGPT</span> — Твой ИИ-гид и персональный помощник по Абхазии
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-emerald-100/75 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                            Интеллектуальный ассистент для жителей и гостей Страны Души. Говори на родном языке, узнавай традиции и путешествуй с комфортом 24/7.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3.5 mb-7">
+                            <button onclick="triggerApkDownload('Главный экран')"
+                                    class="btn-mint-grad px-6 py-3.5 rounded-2xl text-apsny-bg flex items-center justify-center sm:justify-start gap-3.5 cursor-pointer">
+                                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.43 11.43 0 00-8.94 0L5.65 5.67c-.19-.28-.54-.37-.83-.22-.3.16-.42.54-.26.85L6.4 9.48A10.78 10.78 0 002 17h20a10.78 10.78 0 00-4.4-7.52zM7 14.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/>
+                                </svg>
+                                <div class="text-left">
+                                    <div class="font-display font-extrabold text-sm sm:text-base leading-tight">Скачать APK для Android</div>
+                                    <div class="text-[11px] font-semibold text-apsny-bg/80">Версия v2.0 • ApsnyGPT-v2.0.apk • Android 8.0+</div>
+                                </div>
+                            </button>
+
+                            <a href="#install"
+                               class="px-5 py-4 rounded-2xl bg-apsny-card hover:bg-apsny-surface border border-apsny-border hover:border-apsny-mint/40 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition-all">
+                                <svg class="w-4 h-4 text-apsny-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="16" x2="12" y2="12"/>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                </svg>
+                                <span>Как установить APK</span>
+                            </a>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm text-emerald-100/75">
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="text-apsny-mint font-bold">✓</span> Прямая загрузка с GitHub
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="text-apsny-mint font-bold">✓</span> Без рекламы и посредников
+                            </span>
+                            <span class="inline-flex items-center gap-1.5">
+                                <span class="text-apsny-gold font-bold">◷</span> Live-голос 24/7
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Интерактивный макет смартфона -->
+                    <div class="lg:col-span-6 flex flex-col items-center">
+                        <!-- Переключатель режимов и шторок над/под телефоном -->
+                        <div class="w-full max-w-[390px] mb-3 flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-2xl bg-apsny-surface/90 border border-apsny-border">
+                            <button data-phone-tab="live" onclick="setPhoneMode('live')"
+                                    class="phone-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-apsny-mint text-apsny-bg">
+                                Live-сфера
+                            </button>
+                            <button data-phone-tab="home" onclick="setPhoneMode('home')"
+                                    class="phone-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-emerald-100/75 hover:text-white">
+                                Главный экран
+                            </button>
+                            <button data-phone-tab="abx" onclick="setPhoneMode('abx')"
+                                    class="phone-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-emerald-100/75 hover:text-white">
+                                АБХ Язык
+                            </button>
+                            <button data-phone-tab="roles" onclick="setPhoneMode('roles')"
+                                    class="phone-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-emerald-100/75 hover:text-white">
+                                Роли и голос
+                            </button>
+                            <button data-phone-tab="assistant" onclick="setPhoneMode('assistant')"
+                                    class="phone-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-emerald-100/75 hover:text-white">
+                                Ассистент
+                            </button>
+                            <button data-phone-tab="sos" onclick="setPhoneMode('sos')"
+                                    class="phone-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-red-300 hover:text-red-200">
+                                SOS / Дорога
+                            </button>
+                        </div>
+
+                        <!-- Рамка смартфона -->
+                        <div class="relative w-full max-w-[390px] rounded-[2.6rem] p-3 bg-[#0E1C17] border-2 border-[#23473A] shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85),0_0_40px_-10px_rgba(41,224,169,0.22)]">
+                            <!-- Внутренний экран телефона -->
+                            <div class="relative rounded-[2.1rem] overflow-hidden bg-gradient-to-b from-[#0E241C] via-[#0B1914] to-[#08110E] border border-apsny-mint/15 min-h-[600px] flex flex-col justify-between">
+
+                                <!-- РЕЖИМ 1: LIVE-СФЕРА -->
+                                <div id="view-live" class="phone-view flex-1 flex flex-col justify-between p-4">
+                                    <!-- Верхняя панель -->
+                                    <div class="flex items-center justify-between pt-1">
+                                        <button onclick="setPhoneMode('assistant')" title="Настройки голосового ассистента"
+                                                class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-emerald-200 cursor-pointer">
+                                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                                <circle cx="12" cy="7" r="4"/>
+                                            </svg>
+                                        </button>
+                                        <div class="text-center">
+                                            <div class="flex items-center justify-center gap-1 font-display font-bold text-sm text-white">
+                                                <span class="text-apsny-mint">✦</span>
+                                                <span>ApsnyGPT</span>
+                                            </div>
+                                            <div class="text-[10px] font-semibold tracking-widest uppercase text-apsny-mint/80">
+                                                ИНТЕЛЛЕКТУАЛЬНЫЙ ГИД
+                                            </div>
+                                        </div>
+                                        <button onclick="setPhoneMode('home')" title="Открыть главный экран"
+                                                class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-emerald-200 text-lg font-light cursor-pointer">
+                                            +
+                                        </button>
+                                    </div>
+
+                                    <!-- Приветствие и сфера -->
+                                    <div class="my-auto py-4 text-center">
+                                        <h2 class="font-display font-extrabold text-xl text-white leading-snug mb-6">
+                                            Привет!<br>Чем помочь сегодня?
+                                        </h2>
+
+                                        <div class="flex items-center justify-center gap-3 mb-5">
+                                            <!-- Левая волна -->
+                                            <div class="flex items-center gap-1 h-8">
+                                                <span class="eq-bar" style="height:12px; animation-delay:0.1s"></span>
+                                                <span class="eq-bar" style="height:22px; animation-delay:0.3s"></span>
+                                                <span class="eq-bar" style="height:15px; animation-delay:0.5s"></span>
+                                            </div>
+
+                                            <!-- Интерактивная сфера с микрофоном -->
+                                            <button id="liveSphereBtn" onclick="toggleVoiceCheck()"
+                                                    class="relative w-32 h-32 rounded-full flex items-center justify-center cursor-pointer group focus:outline-none">
+                                                <span id="spherePingRing" class="hidden absolute inset-0 rounded-full border-2 border-apsny-mint animate-pulseRing"></span>
+                                                <span class="absolute inset-0 rounded-full"
+                                                      style="background: radial-gradient(circle at 35% 30%, rgba(74, 247, 193, 0.42), rgba(20, 92, 68, 0.85) 62%, rgba(9, 24, 18, 0.98) 100%); box-shadow: 0 0 36px rgba(41, 224, 169, 0.35), inset 0 0 18px rgba(250, 204, 21, 0.25); border: 1.5px solid rgba(41, 224, 169, 0.55);"></span>
+                                                <span class="relative z-10 w-12 h-12 rounded-full bg-apsny-bg/60 border border-apsny-mint/40 flex items-center justify-center text-white group-hover:scale-105 transition-transform">
+                                                    <svg class="w-6 h-6 text-apsny-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                                        <line x1="12" x2="12" y1="19" y2="22"/>
+                                                    </svg>
+                                                </span>
+                                            </button>
+
+                                            <!-- Правая волна -->
+                                            <div class="flex items-center gap-1 h-8">
+                                                <span class="eq-bar" style="height:15px; animation-delay:0.2s"></span>
+                                                <span class="eq-bar" style="height:24px; animation-delay:0.4s"></span>
+                                                <span class="eq-bar" style="height:11px; animation-delay:0.6s"></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="font-display font-bold text-sm text-white">ApsnyGPT Live</div>
+                                        <div id="sphereStatusText" class="text-xs text-emerald-200/75 mt-1 px-3">
+                                            Нажмите на сферу, чтобы проверить голос
+                                        </div>
+                                    </div>
+
+                                    <!-- Нижняя строка ввода + LIVE -->
+                                    <div class="rounded-2xl bg-[#11241D] border border-apsny-border p-2 flex items-center gap-2">
+                                        <input id="livePhoneInput" type="text" placeholder="Спросите ApsnyGPT..."
+                                               class="flex-1 bg-transparent text-xs text-white placeholder-emerald-100/45 px-2.5 py-1.5 focus:outline-none">
+                                        <button onclick="sendPhoneLivePrompt()"
+                                                class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-[11px] flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                                            <span>LIVE</span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- РЕЖИМ 2: ГЛАВНЫЙ ЭКРАН -->
+                                <div id="view-home" class="phone-view hidden flex-1 flex-col justify-between p-3.5">
+                                    <div>
+                                        <!-- Шапка главного экрана -->
+                                        <div class="flex items-center justify-between mb-3">
+                                            <button onclick="setPhoneMode('roles')" title="Роли и голос"
+                                                    class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-emerald-200 cursor-pointer">
+                                                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <line x1="3" y1="6" x2="21" y2="6"/>
+                                                    <line x1="3" y1="12" x2="21" y2="12"/>
+                                                    <line x1="3" y1="18" x2="21" y2="18"/>
+                                                </svg>
+                                            </button>
+                                            <div class="text-center">
+                                                <div class="font-display font-bold text-xs text-white flex items-center justify-center gap-1">
+                                                    <span class="text-apsny-mint">✦</span> ApsnyGPT
+                                                </div>
+                                                <div class="text-[10px] text-apsny-mint">DEV • Универсальный ▾</div>
+                                            </div>
+                                            <button onclick="setPhoneMode('live')" title="Перейти в Live-сферу"
+                                                    class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-emerald-200 text-lg font-light cursor-pointer">
+                                                +
+                                            </button>
+                                        </div>
+
+                                        <div class="text-center mb-3.5">
+                                            <div class="font-display font-bold text-base text-white">Привет!</div>
+                                            <div class="text-xs text-emerald-100/75">Чем помочь сегодня?</div>
+                                            <div class="text-[10px] text-apsny-mint mt-0.5">✦ Ассистент по Абхазии • На связи</div>
+                                        </div>
+
+                                        <!-- 4 карточки -->
+                                        <div class="grid grid-cols-2 gap-2 mb-3">
+                                            <button onclick="showToast('Погода в Сухуме: +15°C, ясно, лёгкий бриз у моря')"
+                                                    class="text-left p-2.5 rounded-2xl bg-[#132921] hover:bg-[#183329] border border-apsny-border transition-colors cursor-pointer">
+                                                <div class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center text-xs mb-2">⛅</div>
+                                                <div class="font-bold text-[11px] text-white leading-tight">Погода в Сухуме</div>
+                                                <div class="text-[10px] text-emerald-100/60 mt-0.5 leading-snug">Актуальный прогноз прямо сейчас</div>
+                                            </button>
+
+                                            <button onclick="setPhoneMode('abx')"
+                                                    class="text-left p-2.5 rounded-2xl bg-[#132921] hover:bg-[#183329] border border-apsny-border transition-colors cursor-pointer">
+                                                <div class="w-7 h-7 rounded-lg bg-apsny-mint/20 text-apsny-mint flex items-center justify-center text-xs mb-2">🏔️</div>
+                                                <div class="font-bold text-[11px] text-white leading-tight">Гид по Абхазии</div>
+                                                <div class="text-[10px] text-emerald-100/60 mt-0.5 leading-snug">Маршруты, этикет, кухня, тосты и SOS</div>
+                                            </button>
+
+                                            <button onclick="setPhoneMode('roles')"
+                                                    class="text-left p-2.5 rounded-2xl bg-[#132921] hover:bg-[#183329] border border-apsny-border transition-colors cursor-pointer">
+                                                <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs mb-2">🤖</div>
+                                                <div class="font-bold text-[11px] text-white leading-tight">Создать своего бота</div>
+                                                <div class="text-[10px] text-emerald-100/60 mt-0.5 leading-snug">Настроить ассистента под свой промпт</div>
+                                            </button>
+
+                                            <button onclick="showToast('Режим генерации и примерки на фото активирован в демо-макете')"
+                                                    class="text-left p-2.5 rounded-2xl bg-[#132921] hover:bg-[#183329] border border-apsny-border transition-colors cursor-pointer">
+                                                <div class="w-7 h-7 rounded-lg bg-apsny-gold/20 text-apsny-gold flex items-center justify-center text-xs mb-2">🪄</div>
+                                                <div class="font-bold text-[11px] text-white leading-tight">Нарисовать / Редактировать</div>
+                                                <div class="text-[10px] text-emerald-100/60 mt-0.5 leading-snug">Создание картинок и примерка одежды на фото</div>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Нижние чипы и строка ввода -->
+                                    <div>
+                                        <div class="flex items-center gap-1.5 overflow-x-auto pb-2 mb-2 text-[10px] whitespace-nowrap">
+                                            <button onclick="setPhoneMode('sos')" class="px-2.5 py-1 rounded-full bg-[#152B23] border border-apsny-border text-emerald-100 hover:border-apsny-mint cursor-pointer">🛂 Граница Псоу</button>
+                                            <button onclick="selectLiveExample(0)" class="px-2.5 py-1 rounded-full bg-[#152B23] border border-apsny-border text-emerald-100 hover:border-apsny-mint cursor-pointer">🥂 Тосты и Аҧсуара</button>
+                                            <button onclick="selectLiveExample(2)" class="px-2.5 py-1 rounded-full bg-[#152B23] border border-apsny-border text-emerald-100 hover:border-apsny-mint cursor-pointer">🍲 Абыста</button>
+                                            <button onclick="showToast('Озеро Рица: маршрут через Бзыбское ущелье, берите тёплую кофту')" class="px-2.5 py-1 rounded-full bg-[#152B23] border border-apsny-border text-emerald-100 hover:border-apsny-mint cursor-pointer">⛰️ Рица</button>
+                                            <button onclick="setPhoneMode('abx')" class="px-2.5 py-1 rounded-full bg-[#152B23] border border-apsny-border text-emerald-100 hover:border-apsny-mint cursor-pointer">🗣️ АБХ Учитель</button>
+                                            <button onclick="showToast('Выбран языковой режим: Армянский')" class="px-2.5 py-1 rounded-full bg-[#152B23] border border-apsny-border text-emerald-100 hover:border-apsny-mint cursor-pointer">🇦🇲 Армянский</button>
+                                            <button onclick="showToast('Language mode: English')" class="px-2.5 py-1 rounded-full bg-[#152B23] border border-apsny-border text-emerald-100 hover:border-apsny-mint cursor-pointer">🇬🇧 En</button>
+                                        </div>
+
+                                        <div class="rounded-2xl bg-[#11241D] border border-apsny-border p-2">
+                                            <input type="text" placeholder="Спросите ApsnyGPT..."
+                                                   onkeydown="if(event.key==='Enter'){showToast('Запрос отправлен: ' + this.value); this.value='';}"
+                                                   class="w-full bg-transparent text-xs text-white placeholder-emerald-100/45 px-2 pb-2 border-b border-white/5 focus:outline-none">
+                                            <div class="flex items-center justify-between pt-2 px-1">
+                                                <div class="flex items-center gap-2 text-emerald-200/70 text-xs">
+                                                    <button onclick="showToast('Камера для распознавания объектов')" class="hover:text-apsny-mint cursor-pointer">📷</button>
+                                                    <button onclick="showToast('Прикрепить файл')" class="hover:text-apsny-mint cursor-pointer">📎</button>
+                                                    <button onclick="showToast('Выбрать изображение из галереи')" class="hover:text-apsny-mint cursor-pointer">🖼️</button>
+                                                </div>
+                                                <div class="flex items-center gap-1.5">
+                                                    <button onclick="setPhoneMode('live')" class="w-7 h-7 rounded-full bg-white/5 text-emerald-200 flex items-center justify-center text-xs cursor-pointer">🎙️</button>
+                                                    <button onclick="setPhoneMode('live')" class="px-2.5 py-1 rounded-full bg-red-600 text-white font-bold text-[10px] flex items-center gap-1 cursor-pointer">
+                                                        <span>lll</span> LIVE
+                                                    </button>
+                                                    <button onclick="showToast('Сообщение отправлено')" class="w-7 h-7 rounded-full bg-apsny-mint text-apsny-bg font-bold flex items-center justify-center text-xs cursor-pointer">↑</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ШТОРКА 3: АБХАЗСКИЙ ЯЗЫК (Аҧсуа бызшәа) -->
+                                <div id="view-abx" class="phone-view hidden flex-1 flex-col justify-end bg-black/45">
+                                    <div class="rounded-t-3xl bg-[#10221B] border-t border-apsny-mint/30 p-4 sheet-scroll max-h-[560px] overflow-y-auto">
+                                        <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-3"></div>
+                                        <div class="flex items-start justify-between gap-2 mb-4">
+                                            <div class="flex items-center gap-2.5">
+                                                <div class="w-9 h-9 rounded-xl bg-apsny-mint/15 border border-apsny-mint/30 text-apsny-mint font-bold text-[10px] flex items-center justify-center">АБХ</div>
+                                                <div>
+                                                    <div class="font-display font-bold text-sm text-white">Абхазский язык (Аҧсуа бызшәа)</div>
+                                                    <div class="text-[11px] text-emerald-100/65">Обучение, Live-диалоги и перевод</div>
+                                                </div>
+                                            </div>
+                                            <button onclick="setPhoneMode('live')" class="w-7 h-7 rounded-full bg-white/5 text-emerald-200 flex items-center justify-center text-xs cursor-pointer">✕</button>
+                                        </div>
+
+                                        <div class="space-y-2 text-xs">
+                                            <button onclick="showToast('Запущен Live-учитель абхазского языка: диалоги в реальном времени')" class="w-full text-left p-3 rounded-2xl bg-[#152C23] hover:bg-[#1A362B] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center">🎤</span>
+                                                    <div>
+                                                        <div class="font-bold text-white">Live-учитель (диалоги)</div>
+                                                        <div class="text-[10px] text-emerald-100/60">Голосовой урок в реальном времени</div>
+                                                    </div>
+                                                </div>
+                                                <span class="text-emerald-300/60">›</span>
+                                            </button>
+
+                                            <button onclick="showToast('Открыт курс: Для детей (по школьной программе)')" class="w-full text-left p-3 rounded-2xl bg-[#152C23] hover:bg-[#1A362B] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center">👤</span>
+                                                    <div>
+                                                        <div class="font-bold text-white">Для детей (по школьной программе)</div>
+                                                        <div class="text-[10px] text-emerald-100/60">С опорой на класс и учебник</div>
+                                                    </div>
+                                                </div>
+                                                <span class="text-emerald-300/60">›</span>
+                                            </button>
+
+                                            <button onclick="showToast('Открыт курс: Для взрослых (полный курс)')" class="w-full text-left p-3 rounded-2xl bg-[#152C23] hover:bg-[#1A362B] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center">👤</span>
+                                                    <div>
+                                                        <div class="font-bold text-white">Для взрослых (полный курс)</div>
+                                                        <div class="text-[10px] text-emerald-100/60">Индивидуальный темп и практика</div>
+                                                    </div>
+                                                </div>
+                                                <span class="text-emerald-300/60">›</span>
+                                            </button>
+
+                                            <button onclick="showToast('Переводчик РУС ↔ АБХ готов к работе')" class="w-full text-left p-3 rounded-2xl bg-[#152C23] hover:bg-[#1A362B] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center">≡</span>
+                                                    <div>
+                                                        <div class="font-bold text-white">Переводчик (РУС ↔ АБХ)</div>
+                                                        <div class="text-[10px] text-emerald-100/60">Точный перевод с транскрипцией</div>
+                                                    </div>
+                                                </div>
+                                                <span class="text-emerald-300/60">›</span>
+                                            </button>
+
+                                            <button onclick="showToast('Разговорник туриста: приветствия, дорога, кафе')" class="w-full text-left p-3 rounded-2xl bg-[#152C23] hover:bg-[#1A362B] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="w-7 h-7 rounded-lg bg-teal-500/20 text-teal-300 flex items-center justify-center">≡</span>
+                                                    <div>
+                                                        <div class="font-bold text-white">Разговорник (фразы туриста)</div>
+                                                        <div class="text-[10px] text-emerald-100/60">Главные фразы для общения</div>
+                                                    </div>
+                                                </div>
+                                                <span class="text-emerald-300/60">›</span>
+                                            </button>
+
+                                            <button onclick="setPhoneMode('live'); showToast('Режим АБХ выключен')" class="w-full text-left p-3 rounded-2xl bg-[#152C23] hover:bg-[#1A362B] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="w-7 h-7 rounded-lg bg-red-500/20 text-red-300 flex items-center justify-center">⊘</span>
+                                                    <div>
+                                                        <div class="font-bold text-white">Выключить режим АБХ</div>
+                                                        <div class="text-[10px] text-emerald-100/60">Вернуться к обычному ассистенту</div>
+                                                    </div>
+                                                </div>
+                                                <span class="text-emerald-300/60">›</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ШТОРКА 4: РОЛИ И ГОЛОС -->
+                                <div id="view-roles" class="phone-view hidden flex-1 flex-col justify-end bg-black/45">
+                                    <div class="rounded-t-3xl bg-[#10221B] border-t border-apsny-gold/40 p-4 sheet-scroll max-h-[560px] overflow-y-auto">
+                                        <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-3"></div>
+                                        <div class="flex items-start justify-between gap-2 mb-3">
+                                            <div class="flex items-center gap-2.5">
+                                                <div class="w-9 h-9 rounded-xl bg-apsny-gold/15 border border-apsny-gold/40 text-apsny-gold flex items-center justify-center text-sm">✦</div>
+                                                <div>
+                                                    <div class="font-display font-bold text-sm text-white">Роли и голос</div>
+                                                    <div class="text-[10px] text-emerald-100/65">Характер общения, живой голос и скорость речи</div>
+                                                </div>
+                                            </div>
+                                            <button onclick="setPhoneMode('live')" class="w-7 h-7 rounded-full bg-white/5 text-emerald-200 flex items-center justify-center text-xs cursor-pointer">✕</button>
+                                        </div>
+
+                                        <div id="rolesList" class="space-y-1.5 mb-3 text-xs">
+                                            <button type="button" data-role="Универсальный" onclick="selectRole(this)"
+                                                    class="role-item w-full text-left p-2.5 rounded-xl bg-apsny-mint/15 border border-apsny-gold flex items-center justify-between cursor-pointer">
+                                                <div>
+                                                    <div class="font-bold text-white">Универсальный</div>
+                                                    <div class="text-[10px] text-emerald-100/65">Сбалансированный ИИ-помощник</div>
+                                                </div>
+                                                <span class="role-check text-apsny-gold font-bold">✓</span>
+                                            </button>
+
+                                            <button type="button" data-role="Программист / Senior Kotlin" onclick="selectRole(this)"
+                                                    class="role-item w-full text-left p-2.5 rounded-xl bg-[#152C23] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div>
+                                                    <div class="font-bold text-white">Программист / Senior Kotlin</div>
+                                                    <div class="text-[10px] text-emerald-100/65">Код, архитектура и отладка</div>
+                                                </div>
+                                                <span class="role-check text-apsny-gold font-bold hidden">✓</span>
+                                            </button>
+
+                                            <button type="button" data-role="Бизнес-аналитик" onclick="selectRole(this)"
+                                                    class="role-item w-full text-left p-2.5 rounded-xl bg-[#152C23] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div>
+                                                    <div class="font-bold text-white">Бизнес-аналитик</div>
+                                                    <div class="text-[10px] text-emerald-100/65">Стратегия, данные и отчёты</div>
+                                                </div>
+                                                <span class="role-check text-apsny-gold font-bold hidden">✓</span>
+                                            </button>
+
+                                            <button type="button" data-role="Репетитор и наставник" onclick="selectRole(this)"
+                                                    class="role-item w-full text-left p-2.5 rounded-xl bg-[#152C23] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div>
+                                                    <div class="font-bold text-white">Репетитор и наставник</div>
+                                                    <div class="text-[10px] text-emerald-100/65">Понятные объяснения и обучение</div>
+                                                </div>
+                                                <span class="role-check text-apsny-gold font-bold hidden">✓</span>
+                                            </button>
+
+                                            <button type="button" data-role="Творческий писатель" onclick="selectRole(this)"
+                                                    class="role-item w-full text-left p-2.5 rounded-xl bg-[#152C23] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div>
+                                                    <div class="font-bold text-white">Творческий писатель</div>
+                                                    <div class="text-[10px] text-emerald-100/65">Тексты, сценарии и креатив</div>
+                                                </div>
+                                                <span class="role-check text-apsny-gold font-bold hidden">✓</span>
+                                            </button>
+                                        </div>
+
+                                        <!-- Живой голос -->
+                                        <div class="text-[11px] font-semibold text-emerald-100/80 mb-1.5">Живой голос (для Live-режима и Ассистента)</div>
+                                        <div class="grid grid-cols-2 gap-2 mb-3 text-xs">
+                                            <button type="button" id="voiceFemaleBtn" onclick="selectVoice('female')"
+                                                    class="p-2 rounded-xl bg-apsny-mint/15 border border-apsny-mint text-center cursor-pointer">
+                                                <div class="font-bold text-white">👩 Женский</div>
+                                                <div class="text-[10px] text-apsny-mint">Aoede • Живой</div>
+                                            </button>
+                                            <button type="button" id="voiceMaleBtn" onclick="selectVoice('male')"
+                                                    class="p-2 rounded-xl bg-[#152C23] border border-apsny-border text-center cursor-pointer">
+                                                <div class="font-bold text-white">👨 Мужской</div>
+                                                <div class="text-[10px] text-emerald-100/60">Charon • Живой</div>
+                                            </button>
+                                        </div>
+
+                                        <!-- Скорость речи -->
+                                        <div class="mb-3.5">
+                                            <div class="flex items-center justify-between text-[11px] mb-1">
+                                                <span class="text-emerald-100/80">🔊 Скорость речи (Live и Ассистент):</span>
+                                                <span id="speechRateVal" class="font-mono font-bold text-apsny-mint">1.00x</span>
+                                            </div>
+                                            <input type="range" min="0.7" max="1.5" step="0.05" value="1.00"
+                                                   oninput="document.getElementById('speechRateVal').textContent = parseFloat(this.value).toFixed(2) + 'x'"
+                                                   class="w-full apsny-slider">
+                                        </div>
+
+                                        <button onclick="saveRolesAndClose()"
+                                                class="w-full py-2.5 rounded-xl bg-apsny-mint hover:bg-emerald-300 text-apsny-bg font-display font-extrabold text-xs uppercase tracking-wider cursor-pointer transition-colors">
+                                            ГОТОВО
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- ШТОРКА 5: ГОЛОСОВОЙ АССИСТЕНТ -->
+                                <div id="view-assistant" class="phone-view hidden flex-1 flex-col justify-end bg-black/45">
+                                    <div class="rounded-t-3xl bg-[#10221B] border-t border-apsny-mint/30 p-4 sheet-scroll max-h-[560px] overflow-y-auto text-xs">
+                                        <div class="flex items-center justify-between mb-3">
+                                            <div class="font-display font-bold text-base text-white">Голосовой ассистент</div>
+                                            <button onclick="setPhoneMode('live')" class="w-7 h-7 rounded-full bg-white/5 text-emerald-200 flex items-center justify-center cursor-pointer">✕</button>
+                                        </div>
+
+                                        <div class="p-3 rounded-2xl bg-[#142B22] border border-apsny-border mb-2.5 space-y-3">
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div>
+                                                    <div class="font-bold text-white">Откликаться в фоне</div>
+                                                    <div class="text-[10px] text-emerald-100/60">Слушать «Привет, Алиса» (и просто «Алиса» в течение минуты после диалога)</div>
+                                                </div>
+                                                <input type="checkbox" class="accent-apsny-mint w-4 h-4 cursor-pointer">
+                                            </div>
+
+                                            <div>
+                                                <div class="flex items-center justify-between text-[10px] mb-1">
+                                                    <span class="text-emerald-100/75">Чувствительность микрофона</span>
+                                                    <span id="micSensLabel" class="text-apsny-mint font-semibold">50% • Баланс (рекомендуется)</span>
+                                                </div>
+                                                <input type="range" min="10" max="100" value="50"
+                                                       oninput="updateMicSensitivity(this.value)"
+                                                       class="w-full apsny-slider">
+                                                <div class="text-[9px] text-emerald-100/45 mt-1">Если сфера срабатывает сама на столе или от шума — уменьшите ползунок до 30–45%.</div>
+                                            </div>
+
+                                            <div class="flex items-center justify-between gap-2">
+                                                <div>
+                                                    <div class="font-bold text-white">Слушать при выключенном экране</div>
+                                                    <div class="text-[10px] text-emerald-100/60">Выключено = экономит до 70% заряда ночью и в кармане</div>
+                                                </div>
+                                                <input type="checkbox" class="accent-apsny-mint w-4 h-4 cursor-pointer">
+                                            </div>
+                                        </div>
+
+                                        <div class="p-3 rounded-2xl bg-[#142B22] border border-apsny-border mb-2.5 space-y-2.5">
+                                            <div class="text-[10px] text-emerald-100/70">Имя ассистента (фраза: «Привет, &lt;Имя&gt;»)</div>
+                                            <div class="flex items-center gap-2">
+                                                <input id="assistantNameInput" type="text" value="Алиса"
+                                                       class="flex-1 px-3 py-1.5 rounded-xl bg-[#0B1713] border border-apsny-border text-white text-xs focus:outline-none focus:border-apsny-mint">
+                                                <button onclick="showToast('Имя ассистента сохранено: ' + document.getElementById('assistantNameInput').value)"
+                                                        class="px-3 py-1.5 rounded-xl bg-apsny-mint text-apsny-bg font-bold text-xs cursor-pointer">
+                                                    Сохранить
+                                                </button>
+                                            </div>
+                                            <div class="flex items-center justify-between pt-1">
+                                                <div>
+                                                    <div class="font-bold text-white">Озвучивать ответы голосом</div>
+                                                    <div class="text-[10px] text-emerald-100/60">Используется живой голос и скорость из меню «Роли и голоса»</div>
+                                                </div>
+                                                <input type="checkbox" class="accent-apsny-mint w-4 h-4 cursor-pointer">
+                                            </div>
+                                        </div>
+
+                                        <button onclick="setPhoneMode('live'); toggleVoiceCheck();"
+                                                class="w-full py-2.5 rounded-xl bg-apsny-mint hover:bg-emerald-300 text-apsny-bg font-display font-bold text-xs mb-3 cursor-pointer">
+                                            ✦ Вызвать сферу ассистента сейчас
+                                        </button>
+
+                                        <!-- Разрешения -->
+                                        <div class="p-3 rounded-2xl bg-[#142B22] border border-apsny-border space-y-2">
+                                            <div class="flex items-center justify-between text-[11px] font-bold text-white">
+                                                <span>Разрешения</span>
+                                                <button onclick="showToast('Статус разрешений обновлён')" class="text-[10px] text-emerald-300/70 hover:text-apsny-mint cursor-pointer">↻ Обновить</button>
+                                            </div>
+
+                                            <div class="flex items-center justify-between text-[10px]">
+                                                <span class="text-emerald-100/80">Микрофон (слушать команды)</span>
+                                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-apsny-mint font-semibold">✓ Выдано</span>
+                                            </div>
+                                            <div class="flex items-center justify-between text-[10px]">
+                                                <span class="text-emerald-100/80">Контакты (искать имена для звонков/СМС)</span>
+                                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-apsny-mint font-semibold">✓ Выдано</span>
+                                            </div>
+                                            <div class="flex items-center justify-between text-[10px]">
+                                                <span class="text-emerald-100/80">Телефон (набирать номер)</span>
+                                                <button onclick="showToast('Открыт системный запрос разрешения Телефон')" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold cursor-pointer">Выдать →</button>
+                                            </div>
+                                            <div class="flex items-center justify-between text-[10px]">
+                                                <span class="text-emerald-100/80">CMC (отправлять после подтверждения)</span>
+                                                <button onclick="showToast('Открыт системный запрос разрешения CMC')" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold cursor-pointer">Выдать →</button>
+                                            </div>
+                                            <div class="flex items-center justify-between text-[10px]">
+                                                <span class="text-emerald-100/80">Уведомления (работа в фоне)</span>
+                                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-apsny-mint font-semibold">✓ Выдано</span>
+                                            </div>
+                                            <div class="flex items-center justify-between text-[10px]">
+                                                <span class="text-emerald-100/80">Поверх других окон (сфера как у Siri)</span>
+                                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-apsny-mint font-semibold">✓ Выдано</span>
+                                            </div>
+                                            <div class="flex items-center justify-between text-[10px]">
+                                                <span class="text-emerald-100/80">Без ограничений батареи</span>
+                                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-apsny-mint font-semibold">✓ Выдано</span>
+                                            </div>
+                                            <div class="flex items-center justify-between text-[10px]">
+                                                <span class="text-emerald-100/80">Спец. возможности (авто-действия и WhatsApp)</span>
+                                                <button onclick="showToast('Открыт экран Специальных возможностей Android')" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold cursor-pointer">Выдать →</button>
+                                            </div>
+
+                                            <button onclick="showToast('Запрошены базовые разрешения для ApsnyGPT')"
+                                                    class="w-full py-2 rounded-xl bg-apsny-mintDark hover:bg-apsny-mint text-white hover:text-apsny-bg font-bold text-[11px] mt-2 cursor-pointer transition-colors">
+                                                Выдать базовые разрешения
+                                            </button>
+
+                                            <div class="text-center pt-1">
+                                                <button onclick="showToast('Открыты настройки ассистента по умолчанию Android')" class="text-[10px] text-apsny-mint underline cursor-pointer">
+                                                    Выбрать ApsnyGPT ассистентом по умолчанию →
+                                                </button>
+                                            </div>
+
+                                            <p class="text-[9px] text-emerald-100/45 leading-relaxed pt-1">
+                                                Подсказка для Android 13–15: если система блокирует тумблер разрешений, откройте Настройки → Приложения → ApsnyGPT → ⋮ (справа сверху) → Разрешить ограниченные настройки.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- ШТОРКА 6: ЭКСТРЕННО И ДОРОГА (SOS) -->
+                                <div id="view-sos" class="phone-view hidden flex-1 flex-col justify-end bg-black/50">
+                                    <div class="rounded-t-3xl bg-[#10221B] border-t border-red-500/40 p-4 sheet-scroll max-h-[560px] overflow-y-auto text-xs">
+                                        <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-3"></div>
+                                        <div class="flex items-start justify-between gap-2 mb-3">
+                                            <div class="flex items-center gap-2.5">
+                                                <div class="w-9 h-9 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 font-bold text-[10px] flex items-center justify-center">SOS</div>
+                                                <div>
+                                                    <div class="font-display font-bold text-sm text-white">Экстренно и дорога</div>
+                                                    <div class="text-[10px] text-emerald-100/65">Оперативная помощь и информация</div>
+                                                </div>
+                                            </div>
+                                            <button onclick="setPhoneMode('live')" class="w-7 h-7 rounded-full bg-white/5 text-emerald-200 flex items-center justify-center text-xs cursor-pointer">✕</button>
+                                        </div>
+
+                                        <div class="space-y-2 mb-3">
+                                            <button onclick="showToast('Экстренные службы Абхазии: МЧС 993 / 112, Скорая 03, Милиция 02')" class="w-full text-left p-2.5 rounded-2xl bg-[#152C23] hover:bg-[#1A362B] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center">🎙️</span>
+                                                    <span class="font-semibold text-white">Экстренные номера Абхазии (МЧС, скорая, милиция)</span>
+                                                </div>
+                                                <span class="text-emerald-300/60">›</span>
+                                            </button>
+
+                                            <button onclick="showToast('Граница Псоу: паспорт РФ / загранпаспорт, на детей — свидетельство/паспорт, документы на авто')" class="w-full text-left p-2.5 rounded-2xl bg-[#152C23] hover:bg-[#1A362B] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="w-7 h-7 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center">≡</span>
+                                                    <span class="font-semibold text-white">Граница Псоу (документы, дети, авто)</span>
+                                                </div>
+                                                <span class="text-emerald-300/60">›</span>
+                                            </button>
+
+                                            <button onclick="showToast('Водителю: соблюдайте скоростной режим, аккуратно на серпантинах, проверьте страховку')" class="w-full text-left p-2.5 rounded-2xl bg-[#152C23] hover:bg-[#1A362B] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center">≡</span>
+                                                    <span class="font-semibold text-white">Водителю: ГАИ, серпантины, страховка</span>
+                                                </div>
+                                                <span class="text-emerald-300/60">›</span>
+                                            </button>
+
+                                            <button onclick="showToast('В горах: уходите в тень, пейте воду мелкими глотками, при укусе — иммобилизация и вызов спасателей')" class="w-full text-left p-2.5 rounded-2xl bg-[#152C23] hover:bg-[#1A362B] border border-apsny-border flex items-center justify-between cursor-pointer">
+                                                <div class="flex items-center gap-2.5">
+                                                    <span class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center">🏔️</span>
+                                                    <span class="font-semibold text-white">Помощь в горах / укус / тепловой удар</span>
+                                                </div>
+                                                <span class="text-emerald-300/60">›</span>
+                                            </button>
+                                        </div>
+
+                                        <input id="sosSituationInput" type="text" placeholder="Описать свою ситуацию..."
+                                               class="w-full px-3 py-2.5 rounded-xl bg-[#0B1713] border border-apsny-border text-white placeholder-emerald-100/40 text-xs mb-3 focus:outline-none focus:border-red-400">
+
+                                        <div class="grid grid-cols-2 gap-2">
+                                            <button onclick="handleSosHelpNow()"
+                                                    class="py-2.5 px-3 rounded-xl bg-red-500 hover:bg-red-400 text-white font-display font-bold text-[11px] uppercase cursor-pointer transition-colors">
+                                                ПОМОЧЬ СЕЙЧАС
+                                            </button>
+                                            <button onclick="setPhoneMode('live')"
+                                                    class="py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-emerald-100 font-display font-bold text-[11px] uppercase cursor-pointer transition-colors">
+                                                ЗАКРЫТЬ
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. СЕКЦИЯ «ВСЁ ОБ АБХАЗИИ — В ОДНОМ ПРИЛОЖЕНИИ» (6 КАРТОЧЕК) -->
+        <section id="features" class="py-20 border-t border-apsny-border/60">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-14">
+                    <div class="text-xs font-bold uppercase tracking-[0.2em] text-apsny-mint mb-2">
+                        УМНЫЙ ПОМОЩНИК СТРАНЫ ДУШИ
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-4">
+                        Всё об Абхазии — в одном приложении
+                    </h2>
+                    <p class="text-sm sm:text-base text-emerald-100/70">
+                        От живых уроков абхазского языка и традиций Апсуара до актуальной информации о границе Псоу, горных серпантинах и национальной кухне.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- 1 -->
+                    <div class="apsny-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-apsny-mint/15 border border-apsny-mint/30 text-apsny-mint flex items-center justify-center text-lg shrink-0">📖</div>
+                                <h3 class="font-display font-bold text-xs uppercase tracking-wider text-apsny-mint">
+                                    АБХАЗСКИЙ ЯЗЫК • ОБУЧЕНИЕ В LIVE-РЕЖИМЕ
+                                </h3>
+                            </div>
+                            <p class="text-sm text-emerald-100/80 leading-relaxed mb-5">
+                                Уроки абхазского языка в Live-режиме: по школьной программе для детей и индивидуально для взрослых.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-emerald-200/70">
+                            <span>Произношение и диалоги</span>
+                            <span class="text-apsny-mint font-medium">Аҧсуа бызшәа</span>
+                        </div>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="apsny-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-apsny-gold/15 border border-apsny-gold/35 text-apsny-gold flex items-center justify-center text-lg shrink-0">🏛️</div>
+                                <h3 class="font-display font-bold text-xs uppercase tracking-wider text-apsny-gold">
+                                    ГИД И КУЛЬТУРА • АПСУАРА
+                                </h3>
+                            </div>
+                            <p class="text-sm text-emerald-100/80 leading-relaxed mb-5">
+                                Культура, традиции, этикет (Апсуара), тосты и легенды Абхазии.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-emerald-200/70">
+                            <span>Обычаи и история</span>
+                            <span class="text-apsny-gold font-medium">Аҧсуара</span>
+                        </div>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="apsny-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-teal-500/15 border border-teal-400/30 text-teal-300 flex items-center justify-center text-lg shrink-0">📷</div>
+                                <h3 class="font-display font-bold text-xs uppercase tracking-wider text-teal-300">
+                                    УМНЫЙ ГЛАЗ И ТУРИЗМ
+                                </h3>
+                            </div>
+                            <p class="text-sm text-emerald-100/80 leading-relaxed mb-5">
+                                Умный глаз: рынок, природа, тайны фамилий и мест, куда поехать.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-emerald-200/70">
+                            <span>Распознавание по фото</span>
+                            <span class="text-teal-300 font-medium">Маршруты и локации</span>
+                        </div>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="apsny-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-red-500/15 border border-red-400/35 text-red-300 flex items-center justify-center text-lg shrink-0">⚠️</div>
+                                <h3 class="font-display font-bold text-xs uppercase tracking-wider text-red-300">
+                                    ЭКСТРЕННО И ДОРОГА
+                                </h3>
+                            </div>
+                            <p class="text-sm text-emerald-100/80 leading-relaxed mb-5">
+                                Граница Псоу, пробки, ПДД, серпантины, контакты МЧС и помощь в горах.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-emerald-200/70">
+                            <span>Безопасность в пути</span>
+                            <span class="text-red-300 font-medium">Псоу • Горы • МЧС</span>
+                        </div>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="apsny-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/35 text-amber-300 flex items-center justify-center text-lg shrink-0">🍲</div>
+                                <h3 class="font-display font-bold text-xs uppercase tracking-wider text-amber-300">
+                                    АБХАЗСКАЯ КУХНЯ
+                                </h3>
+                            </div>
+                            <p class="text-sm text-emerald-100/80 leading-relaxed mb-5">
+                                Абыста, ачашв, акуд — аутентичные рецепты и традиции застолья.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-emerald-200/70">
+                            <span>Пошаговые рецепты</span>
+                            <span class="text-amber-300 font-medium">Гостеприимство</span>
+                        </div>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="apsny-card rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-apsny-mint flex items-center justify-center text-lg shrink-0">🎙️</div>
+                                <h3 class="font-display font-bold text-xs uppercase tracking-wider text-apsny-mint">
+                                    LIVE-ЗВОНОК &amp; СОЗДАНИЕ БОТОВ
+                                </h3>
+                            </div>
+                            <p class="text-sm text-emerald-100/80 leading-relaxed mb-5">
+                                Живой разговор голосом и создание личных ИИ-помощников.
+                            </p>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-emerald-200/70">
+                            <span>Голосовой диалог</span>
+                            <span class="text-apsny-mint font-medium">Свои сценарии</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. СЕКЦИЯ «ДОСТУПЕН В LIVE-РЕЖИМЕ 24/7» -->
+        <section id="live-mode" class="py-20 border-t border-apsny-border/60">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="rounded-3xl p-6 sm:p-10 bg-gradient-to-b from-[#11261E] to-[#0B1713] border border-apsny-mint/25 shadow-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-apsny-mint/10 border border-apsny-mint/25 text-apsny-mint text-xs font-semibold mb-4">
+                        <span class="w-2 h-2 rounded-full bg-apsny-mint"></span>
+                        <span>Живой голосовой ассистент</span>
+                    </div>
+
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white mb-3">
+                        Доступен в Live-режиме 24/7
+                    </h2>
+                    <p class="text-sm sm:text-base text-emerald-100/75 max-w-2xl mb-6">
+                        Говори на родном языке — ApsnyGPT понимает и обучает. Выберите пример запроса, чтобы увидеть, как отвечает ассистент:
+                    </p>
+
+                    <!-- Примеры запросов -->
+                    <div class="space-y-2.5 mb-7">
+                        <button onclick="selectLiveExample(0)" id="example-btn-0"
+                                class="live-example-btn w-full text-left px-4 py-3.5 rounded-2xl bg-[#153127] border border-apsny-mint/50 flex items-center justify-between gap-3 transition-all cursor-pointer">
+                            <span class="text-sm sm:text-base font-medium text-white">«Как красиво сказать тост на абхазском?»</span>
+                            <span class="text-xs font-semibold text-apsny-gold shrink-0">Апсуара →</span>
+                        </button>
+
+                        <button onclick="selectLiveExample(1)" id="example-btn-1"
+                                class="live-example-btn w-full text-left px-4 py-3.5 rounded-2xl bg-[#0E1E18] hover:bg-[#132921] border border-apsny-border flex items-center justify-between gap-3 transition-all cursor-pointer">
+                            <span class="text-sm sm:text-base font-medium text-white">«Какая обстановка на границе Псоу?»</span>
+                            <span class="text-xs font-semibold text-apsny-mint shrink-0">Дорога →</span>
+                        </button>
+
+                        <button onclick="selectLiveExample(2)" id="example-btn-2"
+                                class="live-example-btn w-full text-left px-4 py-3.5 rounded-2xl bg-[#0E1E18] hover:bg-[#132921] border border-apsny-border flex items-center justify-between gap-3 transition-all cursor-pointer">
+                            <span class="text-sm sm:text-base font-medium text-white">«Рецепт настоящей абысты»</span>
+                            <span class="text-xs font-semibold text-apsny-gold shrink-0">Кухня →</span>
+                        </button>
+                    </div>
+
+                    <div class="mb-7">
+                        <button onclick="triggerApkDownload('Блок Live 24/7')"
+                                class="btn-mint-grad px-6 py-3.5 rounded-2xl text-apsny-bg font-display font-bold text-sm sm:text-base inline-flex items-center gap-2.5 cursor-pointer">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span>Скачать APK и попробовать</span>
+                        </button>
+                    </div>
+
+                    <!-- Карточка ответа ApsnyGPT Live -->
+                    <div class="rounded-2xl bg-[#091410] border border-apsny-border p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-apsny-mint/15 border border-apsny-mint/40 text-apsny-mint flex items-center justify-center text-base">✦</div>
+                                <div>
+                                    <div class="font-display font-bold text-sm sm:text-base text-white">Ответ ApsnyGPT Live</div>
+                                    <div id="liveResponseCategory" class="text-xs text-emerald-200/65">Категория: Гид и культура • Апсуара</div>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-apsny-mint/10 border border-apsny-mint/30 text-apsny-mint text-xs font-semibold">
+                                Live 24/7
+                            </span>
+                        </div>
+
+                        <div class="rounded-xl bg-[#13221C] border border-white/10 px-4 py-3 mb-3.5">
+                            <div class="text-[11px] text-emerald-200/55 mb-1">Ваш голосовой запрос:</div>
+                            <div id="liveResponseQuery" class="text-sm font-semibold text-white">«Как красиво сказать тост на абхазском?»</div>
+                        </div>
+
+                        <div class="rounded-xl bg-[#0D231B] border border-apsny-mint/25 px-4 py-3.5">
+                            <div id="liveResponseQuote" class="font-display font-bold text-sm sm:text-base text-apsny-gold mb-1.5">
+                                «Ҳаибабара бзиахааит!» (Хайбабара бзиахааит!)
+                            </div>
+                            <p id="liveResponseBody" class="text-xs sm:text-sm text-emerald-100/85 leading-relaxed">
+                                Перевод: «Пусть наша встреча будет доброй и благословенной!» В абхазской традиции Апсуара первый тост всегда произносят за Всевышнего (Анцәа) и мир в доме. Хочешь, потренируем произношение вслух?
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. СЕКЦИЯ «КАК УСТАНОВИТЬ APK НА ANDROID» -->
+        <section id="install" class="py-20 border-t border-apsny-border/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <div class="text-xs font-bold uppercase tracking-[0.2em] text-apsny-gold mb-2">
+                        ПРОСТАЯ УСТАНОВКА ЗА 1 МИНУТУ
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-3">
+                        Как установить APK на Android
+                    </h2>
+                    <p class="text-sm sm:text-base text-emerald-100/70">
+                        Приложение распространяется напрямую через официальный GitHub Releases — без магазинов и лишних регистраций.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- Шаг 1 -->
+                    <div class="apsny-card rounded-2xl p-6">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-apsny-bg font-display font-extrabold text-sm flex items-center justify-center mb-4 shadow-md shadow-amber-400/20">
+                            1
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Скачайте файл APK</h3>
+                        <p class="text-sm text-emerald-100/75 leading-relaxed">
+                            Нажмите кнопку «Скачать APK» — загрузка начнётся напрямую с официального репозитория GitHub Releases.
+                        </p>
+                    </div>
+
+                    <!-- Шаг 2 -->
+                    <div class="apsny-card rounded-2xl p-6">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-apsny-bg font-display font-extrabold text-sm flex items-center justify-center mb-4 shadow-md shadow-amber-400/20">
+                            2
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Откройте ApsnyGPT-v2.0.apk</h3>
+                        <p class="text-sm text-emerald-100/75 leading-relaxed">
+                            Откройте скачанный файл <code class="px-1.5 py-0.5 rounded bg-apsny-bg text-apsny-mint font-mono text-xs">ApsnyGPT-v2.0.apk</code> в верхней шторке уведомлений браузера или в папке «Загрузки» (Downloads).
+                        </p>
+                    </div>
+
+                    <!-- Шаг 3 -->
+                    <div class="apsny-card rounded-2xl p-6">
+                        <div class="w-9 h-9 rounded-lg bg-amber-400 text-apsny-bg font-display font-extrabold text-sm flex items-center justify-center mb-4 shadow-md shadow-amber-400/20">
+                            3
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Разрешите установку</h3>
+                        <p class="text-sm text-emerald-100/75 leading-relaxed">
+                            Если Android запросит разрешение, нажмите «Настройки» → включите <span class="text-apsny-mint font-medium">«Разрешить установку из этого источника»</span> и подтвердите установку.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Плашка проверки файла -->
+                <div class="rounded-2xl p-4 sm:p-5 bg-[#0F241C] border border-apsny-mint/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-xl bg-apsny-mint/15 border border-apsny-mint/30 text-apsny-mint flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <polyline points="9 12 11 14 15 10"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-sm text-white">Файл проверен • Прямая загрузка без посредников и рекламы</div>
+                            <div class="text-xs text-emerald-100/60">Источник распространения: GitHub Releases (HTTPS-шифрование)</div>
+                        </div>
+                    </div>
+                    <button onclick="triggerApkDownload('Плашка проверки файла')"
+                            class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#16362B] hover:bg-apsny-mint text-apsny-mint hover:text-apsny-bg border border-apsny-mint/40 font-display font-bold text-xs sm:text-sm transition-colors shrink-0 cursor-pointer">
+                        Скачать APK сейчас
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. ФУТЕР -->
+    <footer class="border-t border-apsny-border/70 bg-[#070E0C] py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div>
+                <div class="flex items-center gap-3 mb-2">
+                    <span class="logo-slot"></span>
+                    <span class="font-display font-extrabold text-lg text-white">Apsny<span class="text-apsny-gold">GPT</span></span>
+                </div>
+                <p class="text-xs sm:text-sm text-emerald-100/65">
+                    Интеллектуальный ассистент и гид по Абхазии • Версия v2.0 • Android 8.0+ • GitHub Releases
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                <a href="https://t.me/ApsnyGPT" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-2 rounded-xl bg-[#11221B] hover:bg-[#172E25] border border-apsny-border text-emerald-100 flex items-center gap-2 transition-colors">
+                    <span class="text-sky-400">✈</span> Telegram-канал
+                </a>
+                <a href="mailto:mika.hh@mail.ru?subject=%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0%20ApsnyGPT"
+                   class="px-3.5 py-2 rounded-xl bg-[#11221B] hover:bg-[#172E25] border border-apsny-border text-emerald-100 flex items-center gap-2 transition-colors">
+                    <span class="text-apsny-mint">◎</span> Поддержка
+                </a>
+                <a href="https://www.instagram.com/apsnygpt_?avpt=eWJ4YmlqbGh4NGFs" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-2 rounded-xl bg-[#11221B] hover:bg-[#172E25] border border-apsny-border text-emerald-100 flex items-center gap-2 transition-colors">
+                    <span class="text-pink-400">◈</span> Instagram
+                </a>
+                <a href="https://github.com/mikahh7166017-ops/apsnygpt-releases/releases" target="_blank" rel="noopener noreferrer"
+                   class="px-3.5 py-2 rounded-xl bg-[#11221B] hover:bg-[#172E25] border border-apsny-border text-emerald-100 flex items-center gap-2 transition-colors">
+                    <span class="text-apsny-gold">⌘</span> GitHub Releases
+                </a>
+            </div>
+        </div>
     </footer>
-  </div>
 
-  <script>
-    const CONFIG = {
-      apkUrl: "https://github.com/mikahh7166017-ops/apsnygpt-releases/releases/download/2.0/ApsnyGPT-v2.0.apk",
-      apkFileName: "ApsnyGPT-v2.0.apk",
-      versionLabel: "Версия 2.0",
-      telegramUrl: "https://t.me/ApsnyGPT",
-      supportUrl: "mailto:mika.hh@mail.ru?subject=%D0%9F%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%BA%D0%B0%20ApsnyGPT",
-      instagramUrl: "https://www.instagram.com/apsnygpt_?avpt=eWJ4YmlqbGh4NGFs",
-      releasesUrl: "https://github.com/mikahh7166017-ops/apsnygpt-releases/releases"
-    };
+    <!-- МОДАЛЬНОЕ ОКНО СКАЧИВАНИЯ APK -->
+    <div id="downloadModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md rounded-3xl bg-[#10221B] border border-apsny-mint/35 p-6 shadow-2xl">
+            <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="flex items-center gap-3">
+                    <span class="logo-slot"></span>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white">Загрузка ApsnyGPT-v2.0.apk</h3>
+                        <p id="downloadSourceLabel" class="text-xs text-apsny-mint">Версия v2.0 • Android 8.0+</p>
+                    </div>
+                </div>
+                <button onclick="closeDownloadModal()" class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-emerald-200 flex items-center justify-center cursor-pointer">✕</button>
+            </div>
 
-    document.querySelectorAll("[data-apk-link]").forEach(el => el.href = CONFIG.apkUrl);
-    document.querySelectorAll("[data-apk-name]").forEach(el => el.textContent = CONFIG.apkFileName);
-    document.querySelectorAll("[data-version-label]").forEach(el => el.textContent = CONFIG.versionLabel);
-    document.getElementById("tg-link").href = CONFIG.telegramUrl;
-    document.getElementById("support-link").href = CONFIG.supportUrl;
-    document.getElementById("ig-link").href = CONFIG.instagramUrl;
-    document.getElementById("releases-link").href = CONFIG.releasesUrl;
-  </script>
+            <p class="text-xs sm:text-sm text-emerald-100/80 leading-relaxed mb-4">
+                Прямая загрузка файла <code class="text-apsny-mint font-mono">ApsnyGPT-v2.0.apk</code> запускается автоматически. Если загрузка не началась, воспользуйтесь прямой ссылкой ниже:
+            </p>
+
+            <div class="rounded-xl bg-[#091410] border border-apsny-border p-3 mb-5 flex items-center justify-between gap-2">
+                <span id="modalApkUrlText" class="text-xs font-mono text-emerald-200/80 truncate">https://github.com/mikahh7166017-ops/apsnygpt-releases/releases/download/2.0/ApsnyGPT-v2.0.apk</span>
+                <a id="modalDirectApkLink" href="https://github.com/mikahh7166017-ops/apsnygpt-releases/releases/download/2.0/ApsnyGPT-v2.0.apk" download="ApsnyGPT-v2.0.apk"
+                   class="px-3 py-1.5 rounded-lg bg-apsny-mint text-apsny-bg font-bold text-xs shrink-0 hover:bg-emerald-300 transition-colors">
+                    Скачать файл
+                </a>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+                <a href="#install" onclick="closeDownloadModal()" class="text-xs font-semibold text-apsny-gold hover:underline">
+                    Инструкция по установке →
+                </a>
+                <button onclick="closeDownloadModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold cursor-pointer">
+                    Закрыть
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЕ (TOAST) -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl bg-[#11271F] border border-apsny-mint/45 px-4 py-3 text-xs sm:text-sm text-white shadow-2xl">
+        <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-apsny-mint shrink-0"></span>
+            <span id="toastText"></span>
+        </div>
+    </div>
+
+    <script>
+        // Настраиваемая ссылка на APK-файл и контакты
+        const APK_DOWNLOAD_URL = 'https://github.com/mikahh7166017-ops/apsnygpt-releases/releases/download/2.0/ApsnyGPT-v2.0.apk';
+        const APK_FILE_NAME = 'ApsnyGPT-v2.0.apk';
+
+        // Вставка логотипа во все слоты на странице
+        document.addEventListener('DOMContentLoaded', () => {
+            const tpl = document.getElementById('apsny-logo-template');
+            document.querySelectorAll('.logo-slot').forEach(slot => {
+                slot.appendChild(tpl.content.cloneNode(true));
+            });
+            document.getElementById('modalDirectApkLink').href = APK_DOWNLOAD_URL;
+            document.getElementById('modalDirectApkLink').setAttribute('download', APK_FILE_NAME);
+            document.getElementById('modalApkUrlText').textContent = APK_DOWNLOAD_URL;
+        });
+
+        // Примеры запросов для секции Live 24/7
+        const LIVE_EXAMPLES = [
+            {
+                category: 'Категория: Гид и культура • Апсуара',
+                query: '«Как красиво сказать тост на абхазском?»',
+                quote: '«Ҳаибабара бзиахааит!» (Хайбабара бзиахааит!)',
+                body: 'Перевод: «Пусть наша встреча будет доброй и благословенной!» В абхазской традиции Апсуара первый тост всегда произносят за Всевышнего (Анцәа) и мир в доме. Хочешь, потренируем произношение вслух?'
+            },
+            {
+                category: 'Категория: Экстренно и дорога • Граница Псоу',
+                query: '«Какая обстановка на границе Псоу?»',
+                quote: '«Проверьте документы и очередь перед переходом заранее»',
+                body: 'Для прохождения границы подготовьте паспорта (и свидетельства о рождении или паспорта на детей), а также документы на автомобиль. В пиковые часы и выходные поток может увеличиваться — уточняйте актуальную ситуацию перед выездом.'
+            },
+            {
+                category: 'Категория: Абхазская кухня • Гостеприимство',
+                query: '«Рецепт настоящей абысты»',
+                quote: '«Абыста — густая кукурузная каша, основа абхазского стола»',
+                body: 'Для классической абысты берут кукурузную муку тонкого помола, воду и немного белой кукурузной крупы (или муки) для однородности. Варят на медленном огне, постоянно вымешивая деревянной лопаткой до гладкой, тягучей консистенции, и подают горячей к копчёному мясу, сыру и соусу ацац.'
+            }
+        ];
+
+        function selectLiveExample(index) {
+            const item = LIVE_EXAMPLES[index] || LIVE_EXAMPLES[0];
+            document.getElementById('liveResponseCategory').textContent = item.category;
+            document.getElementById('liveResponseQuery').textContent = item.query;
+            document.getElementById('liveResponseQuote').textContent = item.quote;
+            document.getElementById('liveResponseBody').textContent = item.body;
+
+            document.querySelectorAll('.live-example-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = 'live-example-btn w-full text-left px-4 py-3.5 rounded-2xl bg-[#153127] border border-apsny-mint/50 flex items-center justify-between gap-3 transition-all cursor-pointer';
+                } else {
+                    btn.className = 'live-example-btn w-full text-left px-4 py-3.5 rounded-2xl bg-[#0E1E18] hover:bg-[#132921] border border-apsny-border flex items-center justify-between gap-3 transition-all cursor-pointer';
+                }
+            });
+        }
+
+        // Переключение режимов и шторок внутри смартфона
+        function setPhoneMode(mode) {
+            document.querySelectorAll('.phone-view').forEach(view => view.classList.add('hidden'));
+            const target = document.getElementById('view-' + mode);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.phone-tab-btn').forEach(btn => {
+                const isActive = btn.dataset.phoneTab === mode;
+                const isSos = btn.dataset.phoneTab === 'sos';
+                if (isActive) {
+                    btn.className = 'phone-tab-btn px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer bg-apsny-mint text-apsny-bg';
+                } else if (isSos) {
+                    btn.className = 'phone-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-red-300 hover:text-red-200';
+                } else {
+                    btn.className = 'phone-tab-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-emerald-100/75 hover:text-white';
+                }
+            });
+        }
+
+        // Проверка голоса при нажатии на сферу
+        let isVoiceChecking = false;
+        let voiceCheckTimeout = null;
+        function toggleVoiceCheck() {
+            const statusEl = document.getElementById('sphereStatusText');
+            const ringEl = document.getElementById('spherePingRing');
+            clearTimeout(voiceCheckTimeout);
+
+            if (!isVoiceChecking) {
+                isVoiceChecking = true;
+                ringEl.classList.remove('hidden');
+                statusEl.textContent = 'Слушаю микрофон... Скажите: «Привет, ApsnyGPT!»';
+                showToast('Проверка голоса запущена');
+
+                voiceCheckTimeout = setTimeout(() => {
+                    isVoiceChecking = false;
+                    ringEl.classList.add('hidden');
+                    statusEl.textContent = 'Голос распознан! Нажмите на сферу, чтобы проверить голос';
+                    showToast('Микрофон и Live-сфера работают корректно');
+                }, 2800);
+            } else {
+                isVoiceChecking = false;
+                ringEl.classList.add('hidden');
+                statusEl.textContent = 'Нажмите на сферу, чтобы проверить голос';
+            }
+        }
+
+        function sendPhoneLivePrompt() {
+            const input = document.getElementById('livePhoneInput');
+            const val = input.value.trim();
+            if (val) {
+                showToast('Live-запрос отправлен: «' + val + '»');
+                input.value = '';
+            } else {
+                toggleVoiceCheck();
+            }
+        }
+
+        // Выбор роли в шторке «Роли и голос»
+        let currentRole = 'Универсальный';
+        let currentVoice = 'Женский (Aoede • Живой)';
+
+        function selectRole(btn) {
+            document.querySelectorAll('.role-item').forEach(el => {
+                el.className = 'role-item w-full text-left p-2.5 rounded-xl bg-[#152C23] border border-apsny-border flex items-center justify-between cursor-pointer';
+                el.querySelector('.role-check').classList.add('hidden');
+            });
+            btn.className = 'role-item w-full text-left p-2.5 rounded-xl bg-apsny-mint/15 border border-apsny-gold flex items-center justify-between cursor-pointer';
+            btn.querySelector('.role-check').classList.remove('hidden');
+            currentRole = btn.dataset.role;
+        }
+
+        function selectVoice(gender) {
+            const fBtn = document.getElementById('voiceFemaleBtn');
+            const mBtn = document.getElementById('voiceMaleBtn');
+            if (gender === 'female') {
+                fBtn.className = 'p-2 rounded-xl bg-apsny-mint/15 border border-apsny-mint text-center cursor-pointer';
+                fBtn.querySelector('div:last-child').className = 'text-[10px] text-apsny-mint';
+                mBtn.className = 'p-2 rounded-xl bg-[#152C23] border border-apsny-border text-center cursor-pointer';
+                mBtn.querySelector('div:last-child').className = 'text-[10px] text-emerald-100/60';
+                currentVoice = 'Женский (Aoede • Живой)';
+            } else {
+                mBtn.className = 'p-2 rounded-xl bg-apsny-mint/15 border border-apsny-mint text-center cursor-pointer';
+                mBtn.querySelector('div:last-child').className = 'text-[10px] text-apsny-mint';
+                fBtn.className = 'p-2 rounded-xl bg-[#152C23] border border-apsny-border text-center cursor-pointer';
+                fBtn.querySelector('div:last-child').className = 'text-[10px] text-emerald-100/60';
+                currentVoice = 'Мужской (Charon • Живой)';
+            }
+        }
+
+        function saveRolesAndClose() {
+            const rate = document.getElementById('speechRateVal').textContent;
+            setPhoneMode('live');
+            showToast(`Сохранено: ${currentRole}, голос ${currentVoice}, скорость ${rate}`);
+        }
+
+        function updateMicSensitivity(val) {
+            const label = document.getElementById('micSensLabel');
+            const num = parseInt(val, 10);
+            let hint = 'Баланс (рекомендуется)';
+            if (num < 45) hint = 'Пониженный шум';
+            else if (num > 65) hint = 'Повышенная чувствительность';
+            label.textContent = `${num}% • ${hint}`;
+        }
+
+        function handleSosHelpNow() {
+            const desc = document.getElementById('sosSituationInput').value.trim();
+            if (desc) {
+                showToast('SOS-справка сформирована по запросу: «' + desc + '». Экстренный номер: 112 / 993');
+            } else {
+                showToast('Экстренные службы Абхазии: МЧС 993 / 112, Скорая 03, Милиция 02');
+            }
+        }
+
+        // Запуск скачивания и показ модального окна
+        function triggerApkDownload(sourceName) {
+            document.getElementById('downloadSourceLabel').textContent = `Источник кнопки: ${sourceName} • v2.0`;
+            const modal = document.getElementById('downloadModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const link = document.createElement('a');
+            link.href = APK_DOWNLOAD_URL;
+            link.setAttribute('download', APK_FILE_NAME);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function closeDownloadModal() {
+            const modal = document.getElementById('downloadModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const banner = document.getElementById('toastBanner');
+            const textEl = document.getElementById('toastText');
+            textEl.textContent = message;
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3400);
+        }
+
+        // Закрытие модального окна по клику вне области или по Escape
+        document.getElementById('downloadModal').addEventListener('click', (e) => {
+            if (e.target.id === 'downloadModal') closeDownloadModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDownloadModal();
+        });
+    </script>
 </body>
 </html>
